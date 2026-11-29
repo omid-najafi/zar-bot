@@ -4331,8 +4331,7 @@ async def handle_index(request):
         html_txt = MINIAPP_HTML.read_text(encoding="utf-8")
     except FileNotFoundError:
         return web.Response(text="miniapp.html not found", status=500)
-    resp = web.Response(text=html_txt, content_type="text/html", charset="utf-8",
-                        headers={"Cache-Control": "no-store, max-age=0", "Pragma": "no-cache"})
+    resp = web.Response(text=html_txt, content_type="text/html", charset="utf-8", headers={"Cache-Control": "no-cache"})
     # اگر کاربر با توکن مستقیم یا init_data در query وارد شده، همان ابتدا کوکی نشست ست کن
     uid = validate_browser_token(request.query.get("token") or "")
     if not uid and request.query.get("init_data"):
