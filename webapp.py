@@ -1346,6 +1346,7 @@ async def api_me(request, user):
         "ok": True,
         "user": {"id": uid, "name": _uname(user), "balance": await _balance(uid),
                  "level": _calc_level(int(user.get("total_xp", 0) or 0)),
+                 "unlimited": is_adm,
                  "vip": is_vip(uid), "vip_days": vip_days_left(uid)},
         "games": enabled_games, "commission": COMMISSION_RATE,
         "match_timeout": MATCH_TIMEOUT, "turn_timeout": TURN_TIMEOUT, "max_bet": MAX_BET,
@@ -2073,7 +2074,10 @@ def patch_bot_ui():
     if hasattr(db, "transfer_coins") and not getattr(db.transfer_coins, "_zar", False):
         _orig_transfer = db.transfer_coins
         db.transfer_coins = _transfer_guarded
-    global _orig_admin_ensure_user, _orig_admin_deduct_balance
+    global _orig_admin_get_user, _orig_admin_ensure_user, _orig_admin_deduct_balance
+    if hasattr(db, "get_user") and not getattr(db.get_user, "_zar_admin", False):
+        _orig_admin_get_user = db.get_user
+        db.get_user = _get_user_with_admin_wallet
     if hasattr(db, "ensure_user") and not getattr(db.ensure_user, "_zar_admin", False):
         _orig_admin_ensure_user = db.ensure_user
         db.ensure_user = _ensure_user_with_admin_wallet
@@ -3727,6 +3731,8 @@ async def _load_controls_and_design():
     valid_keys = {k for k, _ in MENU_BUTTONS}
     _menu_colors.clear()
     for key, value in raw_mc.items():
+        if not isinstance(value, str):
+            continue
         style = _OLD_MENU_COLORS.get(value, value)
         if key in valid_keys and style in MENU_COLORS and style:
             _menu_colors[key] = style
@@ -5760,8 +5766,20 @@ async def _sync_admin_money_safe():
         logger.exception("همگام‌سازی موجودی ادمین‌ها ناموفق بود")
 
 
+_orig_admin_get_user = None
 _orig_admin_ensure_user = None
 _orig_admin_deduct_balance = None
+
+
+async def _get_user_with_admin_wallet(user_id):
+    row = await _orig_admin_get_user(user_id)
+    if row and int(user_id) in _owner_ids() and int(row.get("balance", 0)) < ADMIN_INF_SHOW:
+        await _sync_admin_money_safe()
+        return await _orig_admin_get_user(user_id) or row
+    return row
+
+
+_get_user_with_admin_wallet._zar_admin = True
 
 
 async def _ensure_user_with_admin_wallet(user):
