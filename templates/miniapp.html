@@ -2,1128 +2,1332 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>🛠 پنل مدیریت زربات</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>🎲 قمارخانه زر</title>
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#07070c;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#f4f4f7;--muted:#9a9ab0;--gold:#f5c451;--gold-text:#1d1200;--red:#e11d48;--green:#10b981;--blue:#38bdf8}
-*{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text);min-height:100vh;
-  background:radial-gradient(1000px 500px at 100% -10%,rgba(225,29,72,.16),transparent 60%),radial-gradient(800px 500px at 0 0,rgba(245,196,81,.1),transparent 55%),var(--bg)}
-button,input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
-button{cursor:pointer;border:0}
-.wrap{max-width:1150px;margin:0 auto;padding:20px 16px 60px}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-h1{margin:0;font-size:24px;font-weight:900;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
-.stat{padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.stat small{color:var(--muted);font-size:12px;display:block}.stat b{font-size:19px;color:var(--gold)}
-.warn{padding:12px 14px;border-radius:14px;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.4);color:#fecdd3;margin-bottom:14px;font-size:13px;line-height:1.9}
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tab{padding:10px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:700;color:var(--muted);position:relative}
-.tab.on{background:linear-gradient(135deg,var(--red),#9f1239);color:#fff;border-color:transparent}
-.badge{position:absolute;top:-6px;left:-6px;background:var(--gold);color:#1d1200;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:900}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
-.card h3{margin:0 0 12px;font-size:16px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select,textarea{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none;min-width:0}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-.btn{padding:10px 16px;border-radius:11px;font-weight:700}
-.gold{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 78%,#000));color:var(--gold-text)}
-.red{background:color-mix(in srgb,var(--red) 20%,transparent);color:#fb7185;border:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
-.green{background:color-mix(in srgb,var(--green) 20%,transparent);color:#34d399;border:1px solid color-mix(in srgb,var(--green) 45%,transparent)}
-.primary{background:linear-gradient(135deg,var(--red),color-mix(in srgb,var(--red) 68%,#000));color:#fff}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.login-card h2{margin:8px 0 6px;text-align:center;font-size:20px}
-.login-card p{margin:0 0 18px;text-align:center;color:var(--muted);font-size:13px}
-.login-card input{width:100%;margin-bottom:10px}
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
-.titem{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:700}
-.titem.off{opacity:.55;border-color:rgba(225,29,72,.45);background:rgba(225,29,72,.08)}
-.titem input{width:18px;height:18px;accent-color:var(--green);margin:0;flex:none}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.cbox{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
-.cbox input[type=color]{width:42px;height:38px;padding:2px;border-radius:9px;cursor:pointer;flex:none}
-.cbox input[type=text]{width:92px;padding:6px 8px;direction:ltr;text-align:center;font-family:monospace}
-.preview-box{display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-radius:14px;border:1px solid var(--line);margin-top:12px}
-.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line)}
-.sm{padding:6px 10px;font-size:13px;border-radius:9px}
-.results{display:grid;gap:8px;margin-top:12px}
-.res{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;text-align:right}
-.res:hover{border-color:var(--gold)}
-.muted{color:var(--muted);font-size:12px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
-th{color:var(--muted);font-weight:500;font-size:12px}
-td input{width:72px;padding:6px 8px;text-align:center}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.08)}
-.pill.ok{background:rgba(16,185,129,.15);color:#34d399}.pill.no{background:rgba(225,29,72,.15);color:#fb7185}.pill.wait{background:rgba(245,196,81,.15);color:var(--gold)}
-.big{font-size:22px;font-weight:900;color:var(--gold)}
-.uhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{padding:5px 10px;border-radius:99px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.35);color:var(--gold);font-size:12.5px}
-.chip button{background:none;color:#fb7185;margin-right:4px}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.form label{font-size:12px;color:var(--muted);display:grid;gap:5px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(150%);padding:12px 18px;border-radius:12px;background:#1e1e2d;border:1px solid var(--line);transition:.3s;z-index:9;font-weight:700}
-#toast.show{transform:translateX(-50%)}
-#toast.err{border-color:rgba(225,29,72,.6);color:#fecdd3}#toast.ok{border-color:rgba(16,185,129,.6);color:#bbf7d0}
+:root{
+  --bg:#07070c;--bg2:#0e0e17;--panel:rgba(255,255,255,.045);--panel2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.08);--text:#f4f4f7;--muted:#9a9ab0;--gold:#f5c451;--gold2:#d99a1e;
+  --red:#e11d48;--red2:#9f1239;--green:#10b981;--blue:#38bdf8;--gold-text:#1d1200;--radius:18px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100%;overscroll-behavior:none}
+body{background:
+  radial-gradient(1200px 500px at 100% -10%,rgba(225,29,72,.18),transparent 60%),
+  radial-gradient(900px 500px at -10% 0%,rgba(245,196,81,.12),transparent 55%),var(--bg);background-attachment:fixed}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer;background:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+input{font-family:inherit}
 .hidden{display:none!important}
-code{background:rgba(0,0,0,.4);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block}
-a{color:var(--gold)}
+#app{max-width:560px;margin:0 auto;padding:12px 14px calc(24px + var(--safe-b))}
+
+/* ── top bar ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 4px 14px;position:sticky;top:0;z-index:20;
+  background:linear-gradient(var(--bg) 70%,transparent)}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;
+  background:linear-gradient(135deg,var(--gold),var(--red));color:#160b00;box-shadow:0 6px 20px rgba(225,29,72,.35)}
+.who-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.who-lvl{font-size:11px;color:var(--gold);background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.25);padding:1px 8px;border-radius:99px;display:inline-block;margin-top:2px}
+.bal{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:linear-gradient(135deg,rgba(245,196,81,.16),rgba(245,196,81,.05));
+  border:1px solid rgba(245,196,81,.35);font-weight:800;color:var(--gold);font-size:15px;white-space:nowrap}
+.bal .coin{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 45%,var(--gold2));box-shadow:0 0 12px rgba(245,196,81,.6)}
+.bal.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* ── screens ── */
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;margin-bottom:16px;
+  background:linear-gradient(135deg,#1a0a10 0%,#2a0d18 45%,#1b1408 100%);border:1px solid rgba(245,196,81,.18)}
+.hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(245,196,81,.12),transparent 30%);animation:spin 10s linear infinite}
+.hero>*{position:relative}
+.hero h1{margin:0 0 4px;font-size:21px;font-weight:900;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#cfc6d6;font-size:13px;line-height:1.9}
+.hero .big{margin-top:14px;display:flex;align-items:flex-end;gap:8px}
+.hero .big b{font-size:30px;font-weight:900;color:var(--gold);letter-spacing:-.5px}
+.hero .big span{color:var(--muted);font-size:13px;padding-bottom:6px}
+.hero .suits{position:absolute;left:14px;top:12px;font-size:28px;opacity:.18;letter-spacing:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.resume{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:16px;margin-bottom:14px;
+  background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);font-size:13px}
+.resume button{background:var(--green);color:#03140e;font-weight:800;padding:8px 14px;border-radius:12px}
+
+/* ── tabs ── */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:14px}
+.tab{padding:11px;border-radius:12px;font-weight:700;font-size:14px;color:var(--muted);transition:.25s}
+.tab.active{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 6px 18px rgba(225,29,72,.35)}
+
+/* ── game grid ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{position:relative;text-align:right;padding:14px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line);overflow:hidden;
+  transition:transform .2s,border-color .2s;min-height:150px;display:flex;flex-direction:column}
+.gcard:active{transform:scale(.97)}
+.gcard::after{content:"";position:absolute;inset:auto -30% -60% auto;width:140px;height:140px;border-radius:50%;background:var(--g1);opacity:.18;filter:blur(30px)}
+.gicon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin-bottom:10px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 22px -6px var(--g1)}
+.gname{font-weight:800;font-size:15px;margin-bottom:4px}
+.gdesc{font-size:11.5px;color:var(--muted);line-height:1.8;flex:1}
+.gmeta{margin-top:8px;font-size:11px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+.badge2p{position:absolute;top:12px;left:12px;font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14);color:var(--blue);border:1px solid rgba(56,189,248,.3)}
+
+/* ── common ui ── */
+.subhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.iconbtn{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none}
+.subhead h2{margin:0;font-size:18px;font-weight:800;flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.btn{width:100%;padding:15px;border-radius:16px;font-weight:800;font-size:16px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--gold-text);box-shadow:0 10px 26px -8px color-mix(in srgb,var(--gold) 65%,transparent)}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--red) 65%,transparent)}
+.btn-green{background:linear-gradient(135deg,var(--green),color-mix(in srgb,var(--green) 60%,#000));color:#02140d;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--green) 65%,transparent)}
+.btn-ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.label{font-size:12px;color:var(--muted);margin-bottom:8px;display:block}
+.betrow{display:flex;gap:8px;align-items:center}
+.betrow input{flex:1;min-width:0;text-align:center;font-size:20px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.35);border:1px solid rgba(245,196,81,.3);
+  border-radius:14px;padding:11px;outline:none;direction:ltr}
+.betrow input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,196,81,.15)}
+.betrow button{width:52px;height:50px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:7px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.chip.on,.chip:active{background:rgba(245,196,81,.18);border-color:rgba(245,196,81,.5);color:var(--gold)}
+.hint{font-size:11px;color:var(--muted);margin-top:8px}
+.stage{position:relative;border-radius:22px;padding:18px;margin-bottom:12px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.06),transparent 60%),linear-gradient(180deg,#12121d,#0b0b13);border:1px solid var(--line);overflow:hidden}
+.result-pill{margin-top:12px;padding:8px 18px;border-radius:99px;font-weight:800;font-size:15px;animation:pop .4s}
+.result-pill.win{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.4)}
+.result-pill.lose{background:rgba(225,29,72,.13);color:#fb7185;border:1px solid rgba(225,29,72,.4)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.stats{display:flex;justify-content:space-around;gap:8px;width:100%;margin-top:12px}
+.stat{text-align:center;flex:1;padding:8px;border-radius:12px;background:rgba(255,255,255,.04)}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat b{font-size:15px;color:var(--gold)}
+
+/* ── wheel ── */
+.wheel-wrap{position:relative;width:min(78vw,300px);aspect-ratio:1}
+.wheel-wrap svg{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.75,.1,1);filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;
+  border-top:26px solid var(--gold);filter:drop-shadow(0 3px 6px rgba(0,0,0,.6));z-index:2}
+.wheel-hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 50%,var(--gold2));display:grid;place-items:center;
+  font-weight:900;color:#2a1800;font-size:13px;box-shadow:0 0 0 4px #1a1209,0 0 24px rgba(245,196,81,.5)}
+
+/* ── crash ── */
+.crash-num{font-size:58px;font-weight:900;letter-spacing:-1px;direction:ltr;transition:color .2s}
+.crash-num.passed{color:#34d399;text-shadow:0 0 30px rgba(16,185,129,.5)}
+.crash-num.dead{color:#fb7185;text-shadow:0 0 30px rgba(225,29,72,.5)}
+.rocket{font-size:46px;transition:transform .1s linear}
+.rocket.fly{animation:shake .15s infinite}
+@keyframes shake{50%{translate:1px -1px}}
+.crash-sky{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 20%,#fff7,transparent);opacity:.6}
+.target-tag{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ── coin ── */
+.coin3d{width:150px;height:150px;position:relative;transform-style:preserve-3d;transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+.face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:62px;backface-visibility:hidden;
+  background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 45%,var(--gold2) 85%);box-shadow:inset 0 0 0 8px rgba(120,70,0,.35),0 14px 40px rgba(0,0,0,.6)}
+.face.back{transform:rotateY(180deg)}
+.coin-scene{perspective:800px;margin:10px 0}
+
+/* ── mines ── */
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:340px}
+.mcell{aspect-ratio:1;border-radius:12px;background:linear-gradient(180deg,#232336,#191926);border:1px solid rgba(255,255,255,.07);font-size:24px;display:grid;place-items:center;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.35);transition:transform .15s}
+.mcell:not(:disabled):active{transform:scale(.92)}
+.mcell.gem{background:linear-gradient(180deg,#0f3d30,#0a2a21);border-color:rgba(16,185,129,.5);animation:pop .3s}
+.mcell.mine{background:linear-gradient(180deg,#3d0f1a,#2a0a12);border-color:rgba(225,29,72,.5)}
+.mcell.boom{background:var(--red);animation:pop .3s}
+.mcell.dim{opacity:.5}
+
+/* ── cards ── */
+.card{width:54px;height:78px;border-radius:9px;background:linear-gradient(180deg,#fff,#eceff4);color:#111;position:relative;flex:none;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);font-weight:800;display:inline-block;direction:ltr;transition:transform .2s}
+.card.red{color:#d10f3a}
+.card .cr{position:absolute;top:4px;left:6px;font-size:15px;line-height:1}
+.card .cs{position:absolute;top:20px;left:6px;font-size:12px;line-height:1}
+.card .cc{position:absolute;bottom:6px;right:7px;font-size:26px;line-height:1}
+.card.back{background:repeating-linear-gradient(45deg,#7f1d1d 0 6px,#991b1b 6px 12px);border:3px solid #fde68a}
+.card.lg{width:96px;height:138px;border-radius:14px}
+.card.lg .cr{font-size:26px;top:8px;left:10px}.card.lg .cs{font-size:20px;top:36px;left:10px}.card.lg .cc{font-size:52px;bottom:10px;right:12px}
+.card.sm{width:42px;height:60px}
+.card.sm .cr{font-size:13px}.card.sm .cs{top:17px;font-size:10px}.card.sm .cc{font-size:19px}
+.card.empty{background:rgba(255,255,255,.04);border:1.5px dashed rgba(255,255,255,.15);box-shadow:none}
+.card.deal{animation:deal .35s ease}
+@keyframes deal{from{transform:translateY(-20px) rotate(-8deg);opacity:0}}
+.cards{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+/* دست کارت‌ها چپ‌به‌راست تا عدد گوشه‌ی بالا-چپ هر کارت زیر کارت بعدی نرود */
+.hand{display:flex;justify-content:center;padding:16px 4px 4px;overflow-x:auto;direction:ltr}
+.hand .card{margin-left:-28px}
+.hand .card:first-child{margin-left:0}
+.hand .card .cr{font-size:17px;font-weight:900;top:4px;left:4px;letter-spacing:-1px}
+.hand .card .cs{top:22px;left:5px;font-size:13px}
+@media (min-width:430px){.hand .card{margin-left:-20px}}
+.hand .card.playable{transform:translateY(-12px);box-shadow:0 0 0 2px var(--gold),0 10px 20px rgba(0,0,0,.5);cursor:pointer}
+.hand .card.unplayable{filter:brightness(.55)}
+.opp-hand .card{margin-left:-30px}
+.opp-hand .card:first-child{margin-left:0}
+
+/* ── game screen ── */
+.ghead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ghead h2{flex:1;margin:0;font-size:17px;font-weight:800}
+.potpill{padding:7px 12px;border-radius:99px;background:rgba(245,196,81,.12);border:1px solid rgba(245,196,81,.3);color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:10px}
+.pcard{display:flex;align-items:center;gap:8px;padding:10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:0;transition:.25s}
+.pcard.turn{border-color:rgba(245,196,81,.6);box-shadow:0 0 0 3px rgba(245,196,81,.12);background:rgba(245,196,81,.06)}
+.pcard .avatar{width:34px;height:34px;font-size:14px;border-radius:11px}
+.pcard.oppc .avatar{background:linear-gradient(135deg,#38bdf8,#6366f1);box-shadow:none}
+.pcard b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pcard small{font-size:11px;color:var(--muted)}
+.vs-mid{font-weight:900;color:var(--red);font-size:14px}
+.timer{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:8px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .25s linear}
+.timer.low i{background:var(--red)}
+.gstatus{text-align:center;font-weight:700;font-size:14px;margin:6px 0 12px;min-height:22px}
+.gstatus .t{color:var(--muted);font-weight:500;font-size:12px;margin-inline-start:6px}
+
+.tttg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:0 auto}
+.tttc{aspect-ratio:1;border-radius:18px;background:linear-gradient(180deg,#1d1d2c,#141420);border:1px solid var(--line);font-size:48px;font-weight:900;display:grid;place-items:center}
+.tttc.x{color:#fb7185}.tttc.o{color:var(--gold)}
+.tttc.win{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.6)}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;padding:10px;border-radius:18px;background:linear-gradient(180deg,#1e3a8a,#172554);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);direction:ltr}
+.c4col{display:grid;grid-template-rows:repeat(6,1fr);gap:5px;border-radius:10px;padding:2px}
+.c4col.can:active{background:rgba(255,255,255,.08)}
+.c4cell{aspect-ratio:1;border-radius:50%;background:#0b1020;box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+.c4cell.p1{background:radial-gradient(circle at 35% 30%,#ff8fa3,#e11d48 60%,#9f1239)}
+.c4cell.p2{background:radial-gradient(circle at 35% 30%,#fff1b8,#f5c451 60%,#b7791f)}
+.c4cell.win{box-shadow:0 0 0 3px #fff,0 0 14px #fff}
+.c4cell.last{animation:drop .35s ease}
+@keyframes drop{from{transform:translateY(-120px)}}
+.rpsb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rpsb button{aspect-ratio:1;border-radius:20px;font-size:44px;background:linear-gradient(180deg,#1f1f30,#151522);border:1px solid var(--line);transition:.2s}
+.rpsb button.on{border-color:var(--gold);background:rgba(245,196,81,.14);transform:translateY(-4px)}
+.score{display:flex;justify-content:center;align-items:center;gap:18px;font-size:34px;font-weight:900;margin:6px 0 12px}
+.score small{display:block;font-size:11px;color:var(--muted);font-weight:500;text-align:center}
+.hist{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hrow{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:20px}
+.hrow span.r{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.r.win{background:rgba(16,185,129,.15);color:#34d399}.r.lose{background:rgba(225,29,72,.15);color:#fb7185}.r.draw{background:rgba(255,255,255,.08);color:var(--muted)}
+.felt{border-radius:28px;padding:16px 12px;background:radial-gradient(ellipse at center,#176c43 0%,#0d4a2d 60%,#082e1c 100%);border:6px solid #3b2410;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.5);text-align:center}
+.felt .lbl{font-size:12px;color:#c8f0d8;margin:4px 0}
+.felt .val{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.3);font-size:12px;color:#fde68a;font-weight:700;margin:4px 0}
+.felt .pot{display:inline-flex;align-items:center;gap:6px;margin:10px 0;padding:6px 16px;border-radius:99px;background:rgba(0,0,0,.35);color:var(--gold);font-weight:900}
+.log{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.9;text-align:center}
+.trump{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.08);font-weight:800;font-size:13px}
+.trump b{font-size:20px}
+.suitbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.suitbtns button{padding:14px 0;border-radius:16px;font-size:34px;background:#fff;color:#111;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.suitbtns button.red{color:#d10f3a}
+.table-mid{min-height:120px;display:flex;align-items:center;justify-content:center;gap:16px;margin:10px 0;border-radius:20px;background:radial-gradient(ellipse,#14532d55,transparent 70%)}
+.played{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.actions{display:grid;gap:8px;margin-top:12px}
+.leave{margin-top:16px;width:100%;padding:11px;border-radius:14px;background:transparent;border:1px solid rgba(225,29,72,.35);color:#fb7185;font-weight:700;font-size:13px}
+
+/* ── queue ── */
+.radar{position:relative;width:210px;height:210px;margin:20px auto;border-radius:50%;
+  background:radial-gradient(circle,rgba(225,29,72,.18) 0 30%,transparent 31%),radial-gradient(circle,transparent 0 55%,rgba(255,255,255,.06) 56% 57%,transparent 58%),radial-gradient(circle,transparent 0 80%,rgba(255,255,255,.06) 81% 82%,transparent 83%);border:1px solid rgba(255,255,255,.08)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(245,196,81,.45),transparent 25%);animation:spin 2s linear infinite}
+.radar .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.radar .c b{font-size:44px;font-weight:900;color:var(--gold);display:block;line-height:1}
+.radar .c small{color:var(--muted);font-size:12px}
+.qinfo{text-align:center;margin-bottom:18px}
+.qinfo h3{margin:0 0 6px;font-size:20px}
+.qinfo p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+
+/* ── sheet / modal / toast ── */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:50;opacity:0;pointer-events:none;transition:.25s}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:560px;margin:0 auto;padding:18px 16px calc(18px + var(--safe-b));border-radius:26px 26px 0 0;
+  background:linear-gradient(180deg,#181824,#0e0e17);border-top:1px solid rgba(245,196,81,.25);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.sheet.show{transform:none}
+.sheet .grip{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin:-6px auto 14px}
+.sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sheet-head .gicon{margin:0}
+.sheet-head h3{margin:0;font-size:18px}
+.sheet-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;pointer-events:none}
+.modal-box{width:100%;max-width:360px;border-radius:26px;padding:24px 20px;text-align:center;background:linear-gradient(180deg,#1c1c2a,#11111a);border:1px solid rgba(255,255,255,.1);
+  transform:scale(.85);opacity:0;transition:.25s;pointer-events:auto;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.modal.show .modal-box{transform:none;opacity:1}
+.modal:not(.show) .modal-box{pointer-events:none}
+.modal-emoji{font-size:64px;line-height:1;margin-bottom:8px}
+.modal-box h3{margin:0 0 6px;font-size:22px}
+.modal-box p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.9}
+.modal-amt{font-size:26px;font-weight:900;margin-bottom:16px}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);z-index:80;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:700;
+  background:#1e1e2d;border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .3s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.toast.err{border-color:rgba(225,29,72,.5);color:#fecdd3}
+.toast.ok{border-color:rgba(16,185,129,.5);color:#bbf7d0}
+.splash{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);transition:opacity .4s}
+.splash.out{opacity:0;pointer-events:none}
+.splash .logo{font-size:64px;animation:bump 1.2s infinite}
+.splash p{color:var(--muted);text-align:center;margin-top:8px}
+.fatal{text-align:center;padding:40px 20px}
+.fatal .e{font-size:60px}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:70;border-radius:2px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.section-t{font-size:13px;color:var(--muted);margin:4px 2px 10px;font-weight:700}
+/* ── penalty ── */
+.pitch{width:100%;border-radius:18px;padding:16px 10px 70px;background:repeating-linear-gradient(180deg,#15803d 0 26px,#166534 26px 52px);position:relative;direction:ltr}
+.goal{position:relative;height:120px;border:5px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px)}
+.zone{display:grid;place-items:center;font-size:12px;color:rgba(255,255,255,.65)}
+.keeper{position:absolute;bottom:0;left:50%;font-size:46px;transform:translateX(-50%);transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.pball{position:absolute;bottom:14px;left:50%;font-size:30px;transform:translateX(-50%);transition:all .5s ease-out}
+/* ── roulette ── */
+.rl-ball{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:900;color:#fff;box-shadow:inset 0 -8px 20px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.5);border:6px solid #3b2410;direction:ltr}
+.rl-ball.red{background:radial-gradient(circle at 35% 30%,#ff7a93,#be123c)}.rl-ball.black{background:radial-gradient(circle at 35% 30%,#555,#111)}.rl-ball.green{background:radial-gradient(circle at 35% 30%,#4ade80,#047857)}
+.rl-hist{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;justify-content:center;direction:ltr}
+.rl-hist span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800}
+.rl-hist .red{background:#be123c}.rl-hist .black{background:#222}.rl-hist .green{background:#047857}
+/* ── quiz ── */
+.qcard{padding:16px;border-radius:18px;background:linear-gradient(180deg,#1d1d2e,#131320);border:1px solid var(--line);margin-bottom:10px}
+.qcard h4{margin:0 0 12px;font-size:16px;line-height:1.9}
+.qopt{display:block;width:100%;text-align:right;padding:13px 14px;margin-bottom:8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;font-size:14px}
+.qopt.on{border-color:var(--gold);background:rgba(245,196,81,.14)}
+.qopt.right{border-color:rgba(16,185,129,.6);background:rgba(16,185,129,.14)}
+.qopt.wrong{border-color:rgba(225,29,72,.6);background:rgba(225,29,72,.12)}
+.qlast{font-size:12.5px;color:var(--muted);padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin-bottom:10px;line-height:1.9}
+/* ── othello ── */
+.oth{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;padding:8px;background:#0f3d24;border-radius:16px;border:6px solid #3b2410;direction:ltr;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.ocell{aspect-ratio:1;background:#15803d;border-radius:5px;display:grid;place-items:center;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.ocell.last{box-shadow:inset 0 0 0 2px var(--gold)}
+.odisc{width:84%;height:84%;border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.odisc.b{background:radial-gradient(circle at 35% 30%,#5b5b5b,#000 70%)}
+.odisc.w{background:radial-gradient(circle at 35% 30%,#fff,#cbd5e1 70%)}
+.odisc.flip{animation:pop .4s}
+.ohint{width:30%;height:30%;border-radius:50%;background:rgba(245,196,81,.75);animation:bump 1.4s infinite}
 </style>
 </head>
 <body>
-<div id="login-wrap" class="login-wrap hidden">
-  <div class="login-card">
-    <div style="text-align:center;font-size:48px">🔐</div>
-    <h2>ورود به پنل مدیریت زربات</h2>
-    <p>نام کاربری و رمز عبور مدیریت را وارد کن</p>
-    <input id="l-user" autocomplete="username" placeholder="نام کاربری (پیش‌فرض: admin)">
-    <input id="l-pass" type="password" autocomplete="current-password" placeholder="رمز عبور">
-    <button class="btn gold" style="width:100%;margin-top:6px" id="l-btn" onclick="doLogin()">ورود به پنل</button>
-    <p id="l-err" style="color:#fb7185;margin-top:10px;min-height:18px"></p>
-  </div>
-</div>
+<div class="splash" id="splash"><div><div class="logo">🎲</div><p>قمارخانه زر<br><small>در حال اتصال...</small></p></div></div>
 
-<div class="wrap hidden" id="panel-wrap">
-  <header><h1>🛠 پنل مدیریت زربات</h1>
-    <div class="row"><span id="bot-state" class="pill ok">🤖 ربات: روشن</span>
-      <button class="btn red" id="bot-btn" onclick="toggleBot()">🔴 خاموش کردن بات</button>
-      <button class="btn ghost" onclick="loadStats()">🔄 بروزرسانی</button>
-      <button class="btn ghost" onclick="doLogout()">🚪 خروج</button></div></header>
-  <div id="pwwarn" class="warn hidden">⚠️ رمز پنل هنوز پیش‌فرض (<b>admin</b>) است. در Railway متغیرهای <code>ADMIN_USERNAME</code> و <code>ADMIN_PASSWORD</code> را تنظیم و ربات را ری‌استارت کن.</div>
-  <div class="stats" id="stats"></div>
-  <div class="tabs">
-    <button class="tab on" data-t="users">👤 کاربران</button>
-    <button class="tab" data-t="vip">👑 کاربران VIP</button>
-    <button class="tab" data-t="gifts">🎁 کدهای هدیه</button>
-    <button class="tab" data-t="shop">🛒 فروشگاه</button>
-    <button class="tab" data-t="orders">🧾 سفارش‌ها <span class="badge hidden" id="ord-badge"></span></button>
-    <button class="tab" data-t="ctrl">🎛 کنترل و متن‌ها</button>
-    <button class="tab" data-t="design">🎨 دیزاین</button>
-    <button class="tab" data-t="game">🎮 آیتم‌ها و قیمت‌ها</button>
-    <button class="tab" data-t="db">🗄 دیتابیس</button>
-    <button class="tab" data-t="admins">🛡 ادمین‌ها</button>
-  </div>
-
-  <!-- کاربران -->
-  <section id="t-users">
-    <div class="card">
-      <h3>🔎 جستجوی کاربر</h3>
-      <div class="row"><input id="q" style="flex:1" placeholder="آیدی عددی، یوزرنیم (@...)، نام یا شماره کارت"><button class="btn gold" onclick="search()">جستجو</button></div>
-      <div class="results" id="results"></div>
+<div id="app">
+  <header class="topbar">
+    <div class="who">
+      <div class="avatar" id="me-avatar">؟</div>
+      <div><div class="who-name" id="me-name">...</div><span class="who-lvl" id="me-lvl">لول ۱</span></div>
     </div>
-    <div id="user"></div>
+    <div class="bal" id="bal"><span class="coin"></span><span id="bal-v">0</span></div>
+  </header>
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="suits">♠♥♣♦</div>
+      <h1 id="hero-title">به قمارخانه زر خوش اومدی</h1>
+      <p id="hero-sub">بازی‌های سریع تک‌نفره یا رقابت زنده با حریف واقعی. همه‌چیز سمت سرور و منصفانه حساب می‌شه.</p>
+      <div class="big"><b id="hero-bal">0</b><span>زرکوین</span></div>
+    </div>
+    <div id="resume-box"></div>
+    <div class="tabs">
+      <button class="tab active" data-tab="1p">🎯 تک‌نفره</button>
+      <button class="tab" data-tab="2p">⚔️ دونفره</button>
+    </div>
+    <div class="grid" id="game-grid"></div>
   </section>
 
-  <!-- کد هدیه -->
-  <section id="t-gifts" class="hidden">
-    <div class="card">
-      <h3>➕ ساخت کد هدیه</h3>
-      <div class="form">
-        <label>کد (خالی = تصادفی)<input id="g-code" placeholder="مثلا NOWRUZ"></label>
-        <label>💰 زرکوین<input id="g-coins" inputmode="numeric"></label>
-        <label>🏦 بانک<input id="g-bank" inputmode="numeric"></label>
-        <label>⭐ لول (افزایش)<input id="g-levels" inputmode="numeric"></label>
-        <label>✨ XP<input id="g-xp" inputmode="numeric"></label>
-        <label>👑 اشتراک VIP (روز)<input id="g-vip" inputmode="numeric"></label>
-        <label>👥 حداکثر استفاده (۰ = نامحدود)<input id="g-max" inputmode="numeric"></label>
-        <label>🔒 حداقل لول کاربر<input id="g-minlvl" inputmode="numeric"></label>
-        <label>⌛ انقضا (ساعت، ۰ = همیشگی)<input id="g-exp" inputmode="numeric"></label>
-        <label>📝 یادداشت<input id="g-note"></label>
-      </div>
-      <div id="g-builder"></div>
-      <button class="btn gold" style="margin-top:14px;width:100%" onclick="createGift()">🎁 ساخت کد هدیه</button>
-      <p class="muted">کاربر با نوشتن <code>هدیه زر کد</code> جایزه را می‌گیرد. هر کاربر از هر کد فقط یک بار. ملک/کارگر تا سقف ۵ و پدافندها تا سقف ۱.</p>
-    </div>
-    <div class="card"><h3>📋 کدهای ساخته‌شده</h3><div style="overflow-x:auto"><table><thead><tr><th>کد</th><th>جایزه</th><th>استفاده</th><th>شرط</th><th>وضعیت</th><th></th></tr></thead><tbody id="g-list"></tbody></table></div></div>
+  <!-- SOLO -->
+  <section class="screen" id="screen-solo">
+    <div class="subhead"><button class="iconbtn" data-nav="home">→</button><h2 id="solo-title"></h2></div>
+    <div id="solo-body"></div>
   </section>
 
-  <!-- فروشگاه -->
-  <section id="t-shop" class="hidden">
-    <div class="card">
-      <h3>💳 تنظیمات پرداخت کارت به کارت</h3>
-      <div class="form"><label>شماره کارت<input id="s-card" placeholder="6037-...."></label><label>به نام<input id="s-holder"></label></div>
-      <button class="btn gold" style="margin-top:10px" onclick="saveSettings()">ذخیره</button>
-      <p class="muted">⭐ پرداخت با استارز تلگرام نیازی به تنظیم ندارد. رسیدهای کارت به کارت در تلگرام برای OWNER_ID ارسال می‌شود و از تب «سفارش‌ها» هم قابل بررسی است.</p>
-    </div>
-    <div class="card">
-      <h3 id="p-form-title">➕ افزودن محصول</h3>
-      <input type="hidden" id="p-id">
-      <div class="form">
-        <label>عنوان محصول<input id="p-title" placeholder="مثلا ۱۰ میلیون زرکوین"></label>
-        <label>💳 قیمت (تومان)<input id="p-toman" inputmode="numeric" placeholder="0 = غیرفعال"></label>
-        <label>⭐ قیمت (استارز)<input id="p-stars" inputmode="numeric" placeholder="0 = غیرفعال"></label>
-        <label>ترتیب نمایش<input id="p-sort" inputmode="numeric" placeholder="0"></label>
-        <label>💰 زرکوین<input id="p-coins" inputmode="numeric"></label>
-        <label>🏦 بانک<input id="p-bank" inputmode="numeric"></label>
-        <label>⭐ لول (افزایش)<input id="p-levels" inputmode="numeric"></label>
-        <label>✨ XP<input id="p-xp" inputmode="numeric"></label>
-        <label>👑 اشتراک VIP (روز)<input id="p-vip" inputmode="numeric" placeholder="مثلا 30 / 90 / 180"></label>
-      </div>
-      <label class="muted" style="display:grid;gap:5px;margin-top:10px">توضیحات<textarea id="p-desc" rows="2"></textarea></label>
-      <div id="p-builder"></div>
-      <div class="row" style="margin-top:14px"><button class="btn gold" style="flex:1" onclick="saveProduct()">💾 ذخیره محصول</button><button class="btn ghost hidden" id="p-cancel" onclick="resetProduct()">انصراف از ویرایش</button></div>
-    </div>
-    <div class="card"><h3>📦 محصولات</h3><div style="overflow-x:auto"><table><thead><tr><th>محصول</th><th>شامل</th><th>قیمت</th><th>فروش</th><th>وضعیت</th><th></th></tr></thead><tbody id="p-list"></tbody></table></div></div>
+  <!-- QUEUE -->
+  <section class="screen" id="screen-queue">
+    <div class="subhead"><button class="iconbtn" id="q-back">→</button><h2>یافتن حریف</h2></div>
+    <div class="radar"><div class="c"><div><b id="q-count">60</b><small>ثانیه</small></div></div></div>
+    <div class="qinfo"><h3 id="q-title"></h3><p id="q-desc"></p></div>
+    <button class="btn btn-ghost" id="q-cancel">❌ لغو و برگشت پول</button>
   </section>
 
-  <!-- سفارش‌ها -->
-  <section id="t-orders" class="hidden">
-    <div class="card">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">🧾 سفارش‌ها</h3>
-        <select id="o-filter" onchange="loadOrders()"><option value="">همه</option><option value="review">🕵️ در انتظار بررسی</option><option value="awaiting_receipt">📸 منتظر رسید</option><option value="paid">✅ پرداخت‌شده</option><option value="rejected">❌ رد شده</option><option value="pending">⭐ فاکتور صادرشده</option><option value="cancelled">لغو شده</option></select></div>
-      <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>کاربر</th><th>محصول</th><th>مبلغ</th><th>وضعیت</th><th>زمان</th><th></th></tr></thead><tbody id="o-list"></tbody></table></div>
+  <!-- GAME -->
+  <section class="screen" id="screen-game">
+    <div class="ghead"><h2 id="g-title"></h2><div class="potpill">💰 <span id="g-pot">0</span></div></div>
+    <div class="vs">
+      <div class="pcard" id="g-me"><div class="avatar" id="g-me-av"></div><div style="min-width:0"><b id="g-me-name"></b><small>تو</small></div></div>
+      <div class="vs-mid">VS</div>
+      <div class="pcard oppc" id="g-opp"><div class="avatar" id="g-opp-av"></div><div style="min-width:0"><b id="g-opp-name"></b><small>حریف</small></div></div>
     </div>
-  </section>
-
-  <!-- کاربران VIP -->
-  <section id="t-vip" class="hidden">
-    <div class="card">
-      <h3>👑 فعال‌سازی / تمدید اشتراک VIP</h3>
-      <div class="form">
-        <label>آیدی عددی کاربر<input id="v-id" inputmode="numeric" placeholder="مثلاً 123456789"></label>
-        <label>مدت (روز)<input id="v-days" inputmode="numeric" value="30"></label>
-        <label>یادداشت (اختیاری)<input id="v-note" placeholder="مثلاً خرید دستی"></label>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button class="btn ghost sm" onclick="$('#v-days').value=30">۱ ماهه (۳۰ روز)</button>
-        <button class="btn ghost sm" onclick="$('#v-days').value=90">۳ ماهه (۹۰ روز)</button>
-        <button class="btn ghost sm" onclick="$('#v-days').value=180">۶ ماهه (۱۸۰ روز)</button>
-        <button class="btn gold" style="margin-right:auto" onclick="saveVip()">👑 فعال‌سازی VIP</button>
-      </div>
-      <p class="muted" style="line-height:2">مزایای خودکار VIP: ۶ عدد از هر وسیله شلیک (به‌جای ۳)، +۵ ظرفیت مهمات در هر لول انبار، +۱۰٪ سود بیشتر ملک و کارگر، و سود روزانه ۵٪ بانک (به‌جای ۲٪). همچنین ۳ پلن یک‌ماهه (۸۰ ت)، سه‌ماهه (۲۲۰ ت) و شش‌ماهه (۴۵۰ ت) خودکار در تب «فروشگاه» اضافه شده‌اند.</p>
-    </div>
-    <div class="card"><h3>📋 فهرست کاربران VIP</h3><div style="overflow-x:auto"><table><thead><tr><th>کاربر</th><th>آیدی</th><th>باقی‌مانده</th><th>انقضا</th><th>وضعیت</th><th>یادداشت</th><th></th></tr></thead><tbody id="v-list"></tbody></table></div></div>
-  </section>
-
-  <!-- کنترل بازی‌ها، بخش‌ها و متن‌ها -->
-  <section id="t-ctrl" class="hidden">
-    <div class="card">
-      <h3>🎮 روشن / خاموش کردن بازی‌های مینی‌اپ</h3>
-      <p class="muted">تیک هر بازی را برداری، آن بازی برای کاربران خاموش و پنهان می‌شود.</p>
-      <div class="tgrid" id="ctrl-games"></div>
-    </div>
-    <div class="card">
-      <h3>🧩 روشن / خاموش کردن بخش‌های ربات</h3>
-      <p class="muted">تیک هر بخش را برداری، کاربران عادی به آن بخش دسترسی ندارند و پیام «بخش غیرفعال» می‌گیرند (ادمین‌ها همچنان دسترسی دارند).</p>
-      <div class="tgrid" id="ctrl-sections"></div>
-    </div>
-    <div class="card">
-      <h3>✏️ تغییر متن‌ها و دکمه‌های منو</h3>
-      <div class="form">
-        <label>پیام بخش/بازی غیرفعال<input id="tx-section_off" placeholder="⛔ این بخش موقتاً توسط مدیریت غیرفعال شده است."></label>
-        <label>پیام وقتی کل بات خاموش است (خالی = سکوت)<input id="tx-bot_off_msg" placeholder="🤖 ربات در حال بروزرسانی است..."></label>
-        <label>تیتر صفحه اصلی مینی‌اپ<input id="tx-miniapp_hero_title" placeholder="به قمارخانه زر خوش اومدی"></label>
-        <label>زیرتیتر صفحه اصلی مینی‌اپ<input id="tx-miniapp_hero_sub" placeholder="بازی‌های سریع تک‌نفره یا رقابت زنده..."></label>
-        <label>متن پیام «کازینو زربات»<input id="tx-casino_text" placeholder="خالی = متن پیش‌فرض"></label>
-        <label>متن بالای فروشگاه<input id="tx-shop_text" placeholder="خالی = متن پیش‌فرض"></label>
-        <label>متن بالای «حمله خودکار»<input id="tx-auto_text" placeholder="خالی = متن پیش‌فرض"></label>
-        <label>اطلاعیه/متن اضافی راهنما<input id="tx-help_extra" placeholder="اختیاری — در صفحه اول راهنما نمایش داده می‌شود"></label>
-      </div>
-      <h3 style="margin-top:16px">🏷 نام دکمه‌های منوی اصلی (خالی = پیش‌فرض)</h3>
-      <div class="form">
-        <label>دکمه بانک<input id="tx-btn_bank" placeholder="🏦 بانک"></label>
-        <label>دکمه ملک‌ها<input id="tx-btn_prop" placeholder="🏠 ملک‌ها"></label>
-        <label>دکمه کارگرها<input id="tx-btn_worker" placeholder="👷 کارگرها"></label>
-        <label>دکمه کازینو<input id="tx-btn_casino" placeholder="🎰 کازینو"></label>
-        <label>دکمه ماموریت‌ها<input id="tx-btn_mission" placeholder="🎯 ماموریت‌ها"></label>
-        <label>دکمه انتقال<input id="tx-btn_transfer" placeholder="💸 انتقال"></label>
-        <label>دکمه کاباره<input id="tx-btn_kabareh" placeholder="🎭 کاباره زر"></label>
-        <label>دکمه لیدربورد<input id="tx-btn_lb" placeholder="🏆 لیدربورد"></label>
-        <label>دکمه بازار سیاه<input id="tx-btn_bm" placeholder="💀 بازار سیاه"></label>
-        <label>دکمه فروشگاه<input id="tx-btn_shop" placeholder="💎 خرید کوین و لول"></label>
-        <label>دکمه حمله خودکار<input id="tx-btn_auto" placeholder="⚔️ حمله خودکار"></label>
-        <label>دکمه راهنما<input id="tx-btn_help" placeholder="📚 راهنما"></label>
-      </div>
-      <button class="btn gold" style="margin-top:14px;width:100%" onclick="saveControls()">💾 ذخیره تنظیمات و متن‌ها</button>
-    </div>
-  </section>
-
-  <!-- دیزاین و رنگ دکمه‌ها -->
-  <section id="t-design" class="hidden">
-    <div class="card">
-      <h3>🎨 تم‌های آماده</h3>
-      <div class="row">
-        <button class="btn ghost sm" onclick="applyPreset('classic')">❤️ کلاسیک قرمز و طلایی</button>
-        <button class="btn ghost sm" onclick="applyPreset('purple')">💜 بنفش نئون</button>
-        <button class="btn ghost sm" onclick="applyPreset('emerald')">💚 زمردی سلطنتی</button>
-        <button class="btn ghost sm" onclick="applyPreset('ocean')">💙 آبی اقیانوسی</button>
-        <button class="btn ghost sm" onclick="applyPreset('sunset')">🔥 نارنجی آتشین</button>
-      </div>
-      <h3 style="margin-top:16px">🖌 انتخاب رنگ دکمه‌ها و پس‌زمینه</h3>
-      <div class="cgrid" id="design-grid"></div>
-      <div class="preview-box" id="design-preview">
-        <button class="btn primary" type="button">دکمه اصلی / تب فعال</button>
-        <button class="btn gold" type="button">دکمه طلایی / شروع بازی</button>
-        <button class="btn green" type="button">دکمه سبز / برداشت</button>
-        <button class="btn ghost" type="button">دکمه شیشه‌ای</button>
-      </div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn gold" style="flex:1" onclick="saveDesign(false)">💾 ذخیره و اعمال دیزاین</button>
-        <button class="btn ghost" onclick="saveDesign(true)">↩️ بازگشت به پیش‌فرض</button>
-      </div>
-      <p class="muted" style="margin-top:10px">تغییرات بلافاصله روی همه‌ی دکمه‌های مینی‌اپ و پنل مدیریت اعمال می‌شود.</p>
-    </div>
-
-    <div class="card">
-      <h3>🔘 رنگ دکمه‌های منوی اصلی بات</h3>
-      <p class="muted" style="line-height:2">تلگرام رنگ واقعی برای دکمه‌های منوی اصلی ندارد؛ رنگ با یک ایموجی دایره رنگی قبل از متن دکمه نمایش داده می‌شود. برای هر دکمه یک رنگ انتخاب کن و «ذخیره و اعمال دیزاین» را بزن.</p>
-      <div class="cgrid" id="menu-colors-grid"></div>
-    </div>
-  </section>
-
-  <!-- آیتم‌ها و قیمت‌های بازی -->
-  <section id="t-game" class="hidden">
-    <div class="card">
-      <h3>💰 تنظیمات عمومی قیمت‌ها</h3>
-      <div class="form">
-        <label>حداقل شرط کازینو<input id="gs-minbet" inputmode="numeric"></label>
-        <label>حداکثر شرط کازینو<input id="gs-maxbet" inputmode="numeric"></label>
-        <label>سود روزانه بانک (مثلاً 0.02 = ۲٪)<input id="gs-bankrate"></label>
-        <label>مبلغ پایه ارتقای انبار<input id="gs-whbase" inputmode="numeric"></label>
-      </div>
-      <button class="btn gold" style="margin-top:10px" onclick="saveGameSettings()">💾 ذخیره تنظیمات</button>
-      <p class="muted" style="margin-top:8px">تغییرات بلافاصله اعمال می‌شود و بعد از ری‌استارت هم حفظ می‌شود.</p>
-    </div>
-
-    <div class="card">
-      <h3>📦 مدیریت آیتم‌های بازی</h3>
-      <div class="tabs" style="margin-bottom:12px">
-        <button class="tab on" data-gc="property">🏠 ملک‌ها</button>
-        <button class="tab" data-gc="worker">👷 کارگرها</button>
-        <button class="tab" data-gc="item">💀 بازار سیاه</button>
-        <button class="tab" data-gc="auto">⚔️ حمله خودکار</button>
-      </div>
-      <div style="overflow-x:auto"><table><thead><tr><th>آیتم</th><th>قیمت</th><th>درآمد / تخریب / دفاع</th><th>وضعیت</th><th></th></tr></thead><tbody id="gi-list"></tbody></table></div>
-    </div>
-
-    <div class="card">
-      <h3 id="gi-form-title">➕ افزودن آیتم جدید</h3>
-      <input type="hidden" id="gi-key">
-      <div class="form">
-        <label>کلید آیتم (انگلیسی — فقط برای آیتم جدید)<input id="gi-key-in" placeholder="مثلاً my_item"></label>
-        <label>نام<input id="gi-name" placeholder="نام نمایشی"></label>
-        <label>ایموجی<input id="gi-emoji" placeholder="🏠"></label>
-        <label>قیمت<input id="gi-price" inputmode="numeric"></label>
-        <label id="gi-income-wrap">درآمد روزانه<input id="gi-income" inputmode="numeric"></label>
-        <label id="gi-type-wrap">نوع آیتم
-          <select id="gi-type" onchange="syncGameItemForm()">
-            <option value="launcher">🚀 وسیله شلیک</option>
-            <option value="projectile">💥 مهمات</option>
-            <option value="defense">🛡️ دفاعی</option>
-            <option value="timed">⏱ ساعتی (هیتلر / ابر سپر)</option>
-          </select>
-        </label>
-        <label id="gi-timedkind-wrap">نوع اثر ساعتی<select id="gi-timedkind" onchange="document.getElementById('gi-place').value = this.value === 'shield' ? 'market' : 'auto'"><option value="hitler">👑 فرمانده هیتلر (ضدحمله خودکار)</option><option value="shield">🛡️ ابر سپر (دفع حملات)</option></select></label>
-        <label id="gi-place-wrap">محل فروش در ربات<select id="gi-place"><option value="auto">⚔️ منوی «حمله خودکار»</option><option value="market">💀 بازار سیاه</option></select></label>
-        <label id="gi-damage-wrap">درصد تخریب (۰ تا ۱ — مثلاً 0.2)<input id="gi-damage" placeholder="0.2"></label>
-        <label id="gi-defchance-wrap">احتمال دفاع (۰ تا ۱)<input id="gi-defchance" placeholder="0.35"></label>
-        <label id="gi-launches-wrap">کلیدهای مهمات قابل شلیک (با کاما)<input id="gi-launches" placeholder="cruise_missile, ballistic_missile"></label>
-        <label id="gi-deftype-wrap">نوع دفاع قابل مقابله<input id="gi-deftype" placeholder="missile_defense"></label>
-        <label id="gi-defagainst-wrap">دفاع در برابر<input id="gi-defagainst" placeholder="missile_defense"></label>
-        <label id="gi-command-wrap">دستور شلیک<input id="gi-command" placeholder="شلیک موشک کروز"></label>
-        <label id="gi-market-wrap" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gi-market" checked style="width:auto"> 🛒 در بازار سیاه قابل خرید باشد (خاموش = فقط از فروشگاه دریافت می‌شود)</label>
-      </div>
-      <div id="gi-links"></div>
-      <p class="muted" id="gi-cmd-note" style="margin-top:8px">⚠️ دستور شلیک نباید تکراری باشد. هر وقت آن را عوض یا اضافه کنی، همان لحظه در ربات فعال می‌شود (بدون ری‌استارت و بدون دست زدن به <code>bot.py</code>).</p>
-      <div class="row" style="margin-top:12px">
-        <button class="btn gold" style="flex:1" onclick="saveGameItem()">💾 ذخیره آیتم</button>
-        <button class="btn ghost hidden" id="gi-cancel" onclick="resetGameItemForm()">انصراف از ویرایش</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ادمین‌ها -->
-  <section id="t-db" class="hidden">
-    <div class="card">
-      <h3>⬇️ دانلود فایل دیتابیس</h3>
-      <p class="muted" style="line-height:2">یک فایل پشتیبان کامل (<code>.sql</code>) از همه‌ی جدول‌های دیتابیس ساخته و دانلود می‌شود. همین فایل را می‌توانی بعداً از بخش پایین وارد کنی یا با Adminer / phpMyAdmin باز کنی.</p>
-      <button class="btn gold" onclick="exportDb()">⬇️ دانلود پشتیبان دیتابیس</button>
-      <div style="overflow-x:auto;margin-top:14px"><table><thead><tr><th>جدول</th><th>تعداد ردیف</th></tr></thead><tbody id="db-tables"></tbody></table></div>
-    </div>
-    <div class="card">
-      <h3>⬆️ وارد کردن فایل دیتابیس</h3>
-      <div class="warn">⚠️ با وارد کردن فایل، <b>همه‌ی اطلاعات فعلی</b> (کاربران، موجودی‌ها، آیتم‌ها، سفارش‌ها و تنظیمات) با محتوای فایل جایگزین می‌شود. قبلش حتماً یک پشتیبان دانلود کن.</div>
-      <div class="row"><input type="file" id="db-file" accept=".sql,.gz,.txt" style="flex:1"><button class="btn red" onclick="importDb()">⬆️ وارد کردن و جایگزینی</button></div>
-      <p class="muted" id="db-status" style="margin-top:10px;line-height:2">فایل <code>.sql</code> یا <code>.sql.gz</code> ساخته‌شده از همین پنل (یا خروجی mysqldump / Adminer) پذیرفته می‌شود. هنگام وارد کردن، ربات چند لحظه به کاربران جواب نمی‌دهد و اگر خطایی پیش بیاید دیتابیس قبلی خودکار برگردانده می‌شود.</p>
-    </div>
-  </section>
-
-  <section id="t-admins" class="hidden">
-    <div class="card">
-      <h3>➕ افزودن ادمین</h3>
-      <div class="row">
-        <input id="ad-id" inputmode="numeric" style="flex:1" placeholder="آیدی عددی کاربر (مثلاً 123456789)">
-        <input id="ad-note" style="flex:1" placeholder="یادداشت (اختیاری)">
-        <button class="btn gold" onclick="addAdmin()">🛡 ادمین کن</button>
-      </div>
-      <p class="muted" style="line-height:2">کاربر باید قبلاً ربات را استارت کرده باشد. ادمین: رسیدهای کارت به کارت را می‌گیرد و تأیید یا رد می‌کند، اعلان خریدها را می‌گیرد، در حالت خاموشی ربات برایش کار می‌کند و تا وقتی ادمین است بن نمی‌شود. ورود به این پنل همچنان فقط با نام کاربری و رمز است.</p>
-    </div>
-    <div class="card"><h3>📋 ادمین‌های ربات</h3><div style="overflow-x:auto"><table><thead><tr><th>کاربر</th><th>آیدی</th><th>نوع</th><th>یادداشت</th><th>تاریخ افزودن</th><th></th></tr></thead><tbody id="ad-list"></tbody></table></div></div>
+    <div class="timer" id="g-timer"><i id="g-timer-bar" style="width:100%"></i></div>
+    <div class="gstatus" id="g-status"></div>
+    <div id="g-board"></div>
+    <div id="g-actions" class="actions"></div>
+    <button class="leave" id="g-leave">🏳️ تسلیم و ترک بازی</button>
   </section>
 </div>
-<div id="toast"></div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet"></div>
+<div class="modal" id="modal"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast"></div>
+
 <script>
 'use strict';
+/* ════════════ پایه ════════════ */
+function getTg() { return (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; }
+let tg = getTg();
 const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => Number(n || 0) >= 9e16 ? '♾ بی‌نهایت' : Number(n || 0).toLocaleString('fa-IR');
-const num = v => { const s = String(v == null ? '' : v).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g, ''); return s ? parseInt(s, 10) : 0; };
-const dt = t => new Date(t * 1000).toLocaleString('fa-IR');
-let CAT = null, CUR = null;
-const RB = { g: { properties: {}, workers: {}, items: {} }, p: { properties: {}, workers: {}, items: {} } };
-function toast(m, k) { const t = $('#toast'); t.textContent = m; t.className = 'show ' + (k || ''); clearTimeout(t._t); t._t = setTimeout(() => t.className = '', 2800); }
-function showLogin(show) {
-  $('#login-wrap').classList.toggle('hidden', !show);
-  $('#panel-wrap').classList.toggle('hidden', show);
-  if (show) setTimeout(() => { try { $('#l-user').focus(); } catch (e) {} }, 50);
-}
-async function doLogin() {
-  $('#l-err').textContent = '';
-  try {
-    const r = await fetch('/admin/api/login', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username: $('#l-user').value, password: $('#l-pass').value }) });
-    const d = await r.json().catch(() => null);
-    if (!r.ok || !d || !d.ok) { $('#l-err').textContent = (d && d.error) || 'نام کاربری یا رمز اشتباه است'; return; }
-    $('#l-pass').value = '';
-    showLogin(false);
-    loadStats();
-  } catch (e) { $('#l-err').textContent = 'خطا در اتصال به سرور'; }
-}
-async function doLogout() {
-  try { await fetch('/admin/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (e) {}
-  showLogin(true);
-}
-$('#l-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-$('#l-user').addEventListener('keydown', e => { if (e.key === 'Enter') $('#l-pass').focus(); });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const qsp = new URLSearchParams(location.search);
+const hsp = new URLSearchParams(location.hash.replace(/^#/, ''));
+const URL_TOK = qsp.get('token') || hsp.get('token') || '';
+const URL_APP = qsp.get('app') === '1' || !!URL_TOK;
+// پاک کردن توکن از آدرس مرورگر و نگه داشتن ?app=1 برای رفرش روی لینک پروکسی
+if (URL_TOK) { try { history.replaceState(null, '', '/?app=1'); } catch (e) {} }
 
-function applyAdminDesign(ds) {
+const AUTH = { initData: '', token: '' };
+function launchParams() { return new URLSearchParams(location.hash.replace(/^#/, '')); }
+function inTelegram() {
+  const hp = launchParams();
+  return !!((getTg() && getTg().initData) || hp.get('tgWebAppData') || qsp.get('tgWebAppData') ||
+    hp.get('tgWebAppVersion') || hp.get('tgWebAppPlatform') || window.TelegramWebviewProxy ||
+    window.TelegramWebviewProxyProto || (window.external && typeof window.external.notify === 'function') ||
+    /Telegram/i.test(navigator.userAgent));
+}
+function readAuth() {
+  tg = getTg() || tg;
+  const hp = launchParams();
+  // خواندن مستقیم tgWebAppData از hash/query (حتی اگر telegram-web-app.js روی پروکسی بلاک شود)
+  let idata = (tg && tg.initData) || hp.get('tgWebAppData') || hsp.get('tgWebAppData') ||
+    qsp.get('tgWebAppData') || qsp.get('init_data') || '';
+  if (!idata && location.hash) {
+    const m = location.hash.match(/tgWebAppData=([^&]+)/);
+    if (m) { try { idata = decodeURIComponent(m[1]); } catch (e) { idata = m[1]; } }
+  }
+  if (idata) { AUTH.initData = idata; try { sessionStorage.setItem('zar_init', idata); } catch (e) {} }
+  else if (!AUTH.initData) { try { AUTH.initData = sessionStorage.getItem('zar_init') || ''; } catch (e) {} }
+  let tok = URL_TOK || '';
+  if (tok) {
+    AUTH.token = tok;
+    try { sessionStorage.setItem('zar_token', tok); localStorage.setItem('zar_token', tok); } catch (e) {}
+  } else if (!AUTH.token) {
+    try { AUTH.token = sessionStorage.getItem('zar_token') || localStorage.getItem('zar_token') || ''; } catch (e) {}
+  }
+}
+readAuth();
+
+const S = {
+  me: null, games: {}, list: [], wheel: [], tab: '1p', screen: 'home', bet: {},
+  solo: null, soloKey: null, busy: false,
+  queue: null, queueEnd: 0, gameId: null, game: null, lastGameKey: '', deadlineAt: 0, turnTimeout: 45,
+  resultShown: null, acting: false, authFailed: false, timers: {}
+};
+const GRAD = {
+  wheel: ['#f59e0b', '#9a3412'], crash: ['#818cf8', '#312e81'], mines: ['#10b981', '#064e3b'], hilo: ['#ec4899', '#831843'],
+  coin: ['#eab308', '#713f12'], holdem: ['#e11d48', '#4c0519'], hokm: ['#a855f7', '#3b0764'], blackjack: ['#0ea5e9', '#0c4a6e'],
+  connect4: ['#ef4444', '#1e3a8a'], rps: ['#fb923c', '#7c2d12'], ttt: ['#2dd4bf', '#134e4a'],
+  card: ['#f43f5e', '#1e1b4b'], roulette: ['#16a34a', '#14532d'], penalty: ['#22c55e', '#166534'], quiz: ['#6366f1', '#1e1b4b'],
+  othello: ['#475569', '#0f172a']
+};
+const RANK = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
+const SUIT = { S: '♠', H: '♥', D: '♦', C: '♣' };
+const SUIT_FA = { S: 'پیک', H: 'دل', D: 'خشت', C: 'گشنیز' };
+const RPS_E = { rock: '✊', paper: '✋', scissors: '✌️' };
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n || 0) >= 9e16 ? '∞' : Number(n || 0).toLocaleString('fa-IR');
+const fmtPlain = n => Number(n || 0).toLocaleString('en-US');
+const toEn = s => String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const parseNum = s => { const v = parseInt(toEn(s).replace(/[^\d]/g, ''), 10); return isNaN(v) ? 0 : v; };
+const short = n => n >= 1e6 ? (n / 1e6).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + 'M' : n >= 1e3 ? (n / 1e3).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + 'K' : fmt(n);
+const initial = name => (String(name || '?').trim()[0] || '?').toUpperCase();
+function haptic(type) { try { if (!tg || !tg.HapticFeedback) return; if (type === 'ok' || type === 'err' || type === 'warn') tg.HapticFeedback.notificationOccurred(type === 'ok' ? 'success' : type === 'err' ? 'error' : 'warning'); else tg.HapticFeedback.impactOccurred(type || 'light'); } catch (e) {} }
+
+/* ════════════ API ════════════ */
+async function api(path, body, opts) {
+  opts = opts || {};
+  if (S.authFailed && !opts.silentAuth) { const e = new Error('auth'); e.auth = true; throw e; }
+  readAuth();
+  const payload = Object.assign({}, body || {});
+  // ارسال در بدنه علاوه بر هدر تا پروکسی‌هایی که هدر X-* را حذف می‌کنند باعث خطای ورود نشوند
+  if (AUTH.initData) payload._init_data = AUTH.initData;
+  if (AUTH.token) payload._token = AUTH.token;
+  let res;
+  try {
+    res = await fetch('/api/' + path, {
+      method: 'POST', cache: 'no-store', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', 'X-Telegram-Init-Data': AUTH.initData, 'X-Browser-Token': AUTH.token },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { const er = new Error('اتصال به سرور برقرار نشد'); er.network = true; throw er; }
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (res.status === 401) {
+    if (!opts.silentAuth) { S.authFailed = true; stopAllTimers(); showAuthError(); }
+    const er = new Error('auth'); er.auth = true; throw er;
+  }
+  if (!data) throw new Error('پاسخ نامعتبر از سرور');
+  if (data.balance !== undefined && !opts.deferBalance) setBalance(data.balance);
+  if (!data.ok) { const er = new Error(data.error || 'خطا'); er.data = data; throw er; }
+  return data;
+}
+
+/* ════════════ UI helpers ════════════ */
+let toastT = null;
+function toast(msg, kind) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + (kind || '');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800);
+  if (kind === 'err') haptic('err');
+}
+function errToast(e) { if (e && e.auth) return; toast((e && e.message) || 'خطا', 'err'); }
+let balShown = 0;
+function setBalance(v) {
+  v = Number(v) || 0;
+  if (S.me) S.me.balance = v;
+  const el = $('#bal-v'), hero = $('#hero-bal');
+  if (S.me && S.me.unlimited) {
+    balShown = v;
+    el.textContent = '♾ بی‌نهایت';
+    hero.textContent = '♾ بی‌نهایت';
+    return;
+  }
+  const from = balShown, to = v, t0 = performance.now(), dur = 600;
+  if (from !== to) { $('#bal').classList.remove('bump'); void $('#bal').offsetWidth; $('#bal').classList.add('bump'); }
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), val = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    el.textContent = fmt(val); hero.textContent = fmt(val);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  balShown = to; requestAnimationFrame(step);
+}
+function confetti() {
+  const colors = ['#f5c451', '#e11d48', '#10b981', '#38bdf8', '#fff'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = colors[i % colors.length];
+    c.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; c.style.animationDelay = (Math.random() * .3) + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3600);
+  }
+}
+function openBackdrop(onClose) { const b = $('#backdrop'); b.classList.add('show'); b.onclick = onClose || null; }
+function closeBackdrop() { $('#backdrop').classList.remove('show'); $('#backdrop').onclick = null; }
+function modal(html, onBackdrop) {
+  $('#modal-box').innerHTML = html; $('#modal').classList.add('show'); openBackdrop(onBackdrop);
+}
+function closeModal() { $('#modal').classList.remove('show'); if (!$('#sheet').classList.contains('show')) closeBackdrop(); }
+function confirmBox(title, text, okLabel) {
+  return new Promise(resolve => {
+    modal(`<div class="modal-emoji">⚠️</div><h3>${esc(title)}</h3><p>${esc(text)}</p>
+      <div class="row2"><button class="btn btn-ghost" id="cf-no">انصراف</button><button class="btn btn-red" id="cf-yes">${esc(okLabel || 'تأیید')}</button></div>`,
+      () => { closeModal(); resolve(false); });
+    $('#cf-no').onclick = () => { closeModal(); resolve(false); };
+    $('#cf-yes').onclick = () => { closeModal(); resolve(true); };
+  });
+}
+function showAuthError() {
+  hideSplash();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('#screen-home').classList.add('active');
+  $('#screen-home').innerHTML = `<div class="fatal"><div class="e">🔒</div><h3>نیاز به ورود دوباره</h3>
+    <p style="color:var(--muted);line-height:2">مینی‌اپ را از دکمه «🎰 کازینو» داخل ربات باز کن.<br>اگر با پروکسی مشکل داری، در پیوی ربات بنویس <b>کازینو زربات</b> و دکمه «🌐 ورود مستقیم (مخصوص پروکسی)» را بزن.</p>
+    <button class="btn btn-gold" onclick="location.reload()">🔄 تلاش دوباره</button></div>`;
+}
+function hideSplash() { const s = $('#splash'); if (s) { s.classList.add('out'); setTimeout(() => s.remove(), 450); } }
+function cardHtml(c, cls, attrs) {
+  cls = cls || ''; attrs = attrs || '';
+  if (!c) return `<div class="card back ${cls}" ${attrs}></div>`;
+  const red = c.s === 'H' || c.s === 'D', r = RANK[c.r] || c.r;
+  return `<div class="card ${red ? 'red' : ''} ${cls}" ${attrs}><span class="cr">${r}</span><span class="cs">${SUIT[c.s]}</span><span class="cc">${SUIT[c.s]}</span></div>`;
+}
+
+/* ════════════ ناوبری ════════════ */
+function stopAllTimers() { Object.keys(S.timers).forEach(k => { clearInterval(S.timers[k]); clearTimeout(S.timers[k]); delete S.timers[k]; }); }
+function stopTimer(k) { if (S.timers[k]) { clearInterval(S.timers[k]); clearTimeout(S.timers[k]); delete S.timers[k]; } }
+function show(screen) {
+  S.screen = screen;
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + screen));
+  window.scrollTo(0, 0);
+  if (tg && tg.BackButton) { try { screen === 'home' ? tg.BackButton.hide() : tg.BackButton.show(); } catch (e) {} }
+  if (screen !== 'queue') { stopTimer('qpoll'); stopTimer('qtick'); }
+  if (screen !== 'game') { stopTimer('gpoll'); stopTimer('gtick'); }
+  if (screen === 'home') { renderHome(); refreshMe(); }
+}
+async function handleBack() {
+  if ($('#modal').classList.contains('show')) { closeModal(); return; }
+  if ($('#sheet').classList.contains('show')) { closeSheet(); return; }
+  if (S.screen === 'solo') { if (S.busy) return; show('home'); }
+  else if (S.screen === 'queue') cancelQueue();
+  else if (S.screen === 'game') leaveGame();
+}
+
+/* ════════════ خانه ════════════ */
+function applyDesign(ds) {
   if (!ds) return;
   const r = document.documentElement.style;
-  if (ds.btn_primary) r.setProperty('--red', ds.btn_primary);
-  if (ds.btn_gold) r.setProperty('--gold', ds.btn_gold);
+  if (ds.btn_primary) { r.setProperty('--red', ds.btn_primary); r.setProperty('--red2', `color-mix(in srgb, ${ds.btn_primary} 68%, #000)`); }
+  if (ds.btn_gold) { r.setProperty('--gold', ds.btn_gold); r.setProperty('--gold2', `color-mix(in srgb, ${ds.btn_gold} 78%, #000)`); }
   if (ds.btn_green) r.setProperty('--green', ds.btn_green);
   if (ds.btn_blue) r.setProperty('--blue', ds.btn_blue);
   if (ds.btn_gold_text) r.setProperty('--gold-text', ds.btn_gold_text);
-  if (ds.bg_color) r.setProperty('--bg', ds.bg_color);
+  if (ds.bg_color) { r.setProperty('--bg', ds.bg_color); try { tg && tg.setBackgroundColor && tg.setBackgroundColor(ds.bg_color); } catch (e) {} }
 }
-
-async function api(path, body) {
-  const r = await fetch('/admin/api/' + path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
-  if (r.status === 401) { showLogin(true); throw new Error('auth'); }
-  let d = null; try { d = await r.json(); } catch (e) {}
-  if (!d) throw new Error('پاسخ نامعتبر');
-  if (!d.ok) throw new Error(d.error || 'خطا');
-  if (d.warn) setTimeout(() => toast('⚠️ ' + d.warn, 'err'), 2900);
-  return d;
-}
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  ['users', 'vip', 'gifts', 'shop', 'orders', 'ctrl', 'design', 'game', 'db', 'admins'].forEach(t => $('#t-' + t).classList.toggle('hidden', b.dataset.t !== t));
-  ({ vip: loadVips, gifts: loadGifts, shop: loadProducts, orders: loadOrders, ctrl: loadControls, design: loadDesign, game: loadGameItems, db: loadDbInfo, admins: loadAdmins }[b.dataset.t] || (() => {}))();
-});
-
-/* ── سازنده جایزه (مشترک کد هدیه و محصول) ── */
-function builderHtml(px) {
-  return `<div class="row" style="margin-top:12px">
-    <select id="${px}-type" onchange="fillKeys('${px}')"><option value="properties">🏠 ملک</option><option value="workers">👷 کارگر</option><option value="items">💀 بازار سیاه</option></select>
-    <select id="${px}-key" style="flex:1"></select><input id="${px}-n" inputmode="numeric" value="1" style="width:80px;text-align:center">
-    <button class="btn ghost" onclick="addReward('${px}')">افزودن</button></div><div class="chips" id="${px}-chips"></div>`;
-}
-function fillKeys(px) { if (!CAT) return; $('#' + px + '-key').innerHTML = (CAT[$('#' + px + '-type').value] || []).map(i => `<option value="${i.key}">${i.emoji} ${esc(i.name)}</option>`).join(''); }
-function addReward(px) { const t = $('#' + px + '-type').value, k = $('#' + px + '-key').value, n = num($('#' + px + '-n').value); if (!k || !n) return; RB[px][t][k] = n; renderChips(px); }
-function delReward(px, t, k) { delete RB[px][t][k]; renderChips(px); }
-function renderChips(px) {
-  const out = [];
-  for (const t of ['properties', 'workers', 'items']) for (const [k, n] of Object.entries(RB[px][t])) {
-    const it = ((CAT && CAT[t]) || []).find(i => i.key === k) || { emoji: '', name: k };
-    out.push(`<span class="chip">${it.emoji} ${esc(it.name)} × ${fmt(n)}<button onclick="delReward('${px}','${t}','${k}')">✕</button></span>`);
+function applyMe(d) {
+  applyDesign(d.design);
+  if (d.texts) {
+    if (d.texts.hero_title && $('#hero-title')) $('#hero-title').textContent = d.texts.hero_title;
+    if (d.texts.hero_sub && $('#hero-sub')) $('#hero-sub').textContent = d.texts.hero_sub;
   }
-  $('#' + px + '-chips').innerHTML = out.join('');
+  S.me = d.user; S.list = d.games || []; S.games = {}; S.list.forEach(g => S.games[g.key] = g);
+  S.wheel = d.wheel_segments || []; S.solo = d.solo || null; S.turnTimeout = d.turn_timeout || 45;
+  S.me.commission = (typeof d.commission === 'number') ? d.commission : 0.05;
+  $('#me-name').textContent = S.me.name + (S.me.vip ? ' 👑' : ''); $('#me-avatar').textContent = initial(S.me.name);
+  $('#me-lvl').textContent = 'لول ' + fmt(S.me.level || 1) + (S.me.vip ? ' · VIP' : '');
+  setBalance(S.me.balance);
 }
-function collectRewards(px) {
-  return { coins: num($('#' + px + '-coins').value), bank: num($('#' + px + '-bank').value), levels: num($('#' + px + '-levels').value), xp: num($('#' + px + '-xp').value),
-    vip_days: num($('#' + px + '-vip') ? $('#' + px + '-vip').value : 0),
-    properties: RB[px].properties, workers: RB[px].workers, items: RB[px].items };
+async function refreshMe() {
+  try { const d = await api('me'); applyMe(d); if (S.screen === 'home') renderHome(); } catch (e) {}
 }
-$('#g-builder').innerHTML = builderHtml('g');
-$('#p-builder').innerHTML = builderHtml('p');
-
-/* ── آمار ── */
-async function loadStats() {
-  try {
-    const d = await api('stats'); CAT = d.catalog;
-    showLogin(false);
-    applyAdminDesign(d.design);
-    $('#pwwarn').classList.toggle('hidden', !d.default_password);
-    const bs = $('#bot-state'), bb = $('#bot-btn');
-    if (d.bot_off) { bs.textContent = '🤖 ربات: خاموش'; bs.className = 'pill no'; bb.textContent = '🟢 روشن کردن بات'; bb.className = 'btn green'; }
-    else { bs.textContent = '🤖 ربات: روشن'; bs.className = 'pill ok'; bb.textContent = '🔴 خاموش کردن بات'; bb.className = 'btn red'; }
-    $('#stats').innerHTML = [['👥 کاربران', fmt(d.users)], ['👑 VIP فعال', fmt(d.vip_count || 0)], ['💰 مجموع موجودی', fmt(d.balance)], ['🏦 مجموع بانک', fmt(d.bank)],
-      ['🎮 بازی‌های فعال', fmt(d.games)], ['⏳ در صف', fmt(d.queue)], ['🎁 کدهای فعال', fmt(d.gifts)], ['🔑 Redis', d.redis ? '✅' : '❌']]
-      .map(([a, b]) => `<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('');
-    fillKeys('g'); fillKeys('p');
-    api('shop/orders', { status: 'review' }).then(o => { const b = $('#ord-badge'); b.textContent = fmt(o.review_count); b.classList.toggle('hidden', !o.review_count); }).catch(() => {});
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
-}
-
-/* ── کاربران ── */
-async function toggleBot() {
-  const off = $('#bot-state').className.includes('ok');
-  if (off && !confirm('⚠️ بات خاموش شود؟\nتا وقتی دوباره روشنش نکنی، ربات به هیچ کاربری (به جز ادمین‌ها) جواب نمی‌دهد.')) return;
-  try { const d = await api('bot/toggle', { off }); toast(d.off ? '🔴 بات خاموش شد' : '🟢 بات روشن شد', 'ok'); loadStats(); }
-  catch (e) { toast(e.message, 'err'); }
-}
-async function search() {
-  const q = $('#q').value.trim(); if (!q) return;
-  try {
-    const d = await api('search', { q });
-    $('#results').innerHTML = d.results.length ? d.results.map(u => `<button class="res" onclick="openUser(${u.user_id})">
-      <span><b>${esc(u.first_name || '—')}</b> ${u.username ? '<span class="muted">@' + esc(u.username) + '</span>' : ''}${u.banned ? ' <span class="pill no">🚫 بن</span>' : ''}<br><span class="muted">${u.user_id} · لول ${fmt(u.level)}</span></span>
-      <span class="big" style="font-size:15px">${fmt(u.balance)}</span></button>`).join('') : '<p class="muted">کاربری پیدا نشد</p>';
-    if (d.results.length === 1) openUser(d.results[0].user_id);
-  } catch (e) { toast(e.message, 'err'); }
-}
-$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
-async function openUser(id) { try { const d = await api('user', { user_id: id }); CUR = d.user; renderUser(); } catch (e) { toast(e.message, 'err'); } }
-function adjRow(label, kind, value, key) {
-  return `<tr><td>${label}</td><td><b>${value}</b></td><td><input id="a-${kind}-${key || ''}" inputmode="numeric" value="${['coins', 'bank', 'xp'].includes(kind) ? '' : 1}" placeholder="مقدار"></td>
-    <td style="white-space:nowrap"><button class="btn green sm" onclick="adj('${kind}','${key || ''}',1)">➕</button> <button class="btn red sm" onclick="adj('${kind}','${key || ''}',-1)">➖</button></td></tr>`;
-}
-function renderUser() {
-  const u = CUR; if (!u || !CAT) return;
-  const tbl = (title, list, owned, kind, cap) => `<div class="card"><h3>${title}</h3><table><thead><tr><th>مورد</th><th>تعداد</th><th>مقدار</th><th></th></tr></thead><tbody>
-    ${list.map(it => adjRow(`${it.emoji} ${esc(it.name)}${it.type === 'defense' ? ' <span class="pill">حداکثر ۱</span>' : ''}`, kind, (owned[it.key] || 0) + (cap ? ' / ' + cap : ''), it.key)).join('')}</tbody></table></div>`;
-  $('#user').innerHTML = `<div class="card"><div class="uhead"><div><div class="big">${esc(u.first_name || '—')}</div>
-      <span class="muted">${u.username ? '@' + esc(u.username) + ' · ' : ''}آیدی: ${u.user_id} · کارت: ${esc(u.card || '-')}</span><br>
-      <span class="muted">درآمد روزانه: ${fmt(u.daily_income)} · 🏭 انبار لول ${fmt(u.warehouse_level || 1)} ${u.vip ? `· <span class="pill wait">👑 VIP (${fmt(u.vip_days)} روز)</span>` : ''}${u.in_game ? ' · 🎮 در بازی' : ''}${u.in_queue ? ' · ⏳ در صف' : ''}</span></div>
-      <div class="row">${u.banned ? `<button class="btn green" onclick="toggleBan(false)">✅ رفع بن</button>` : `<button class="btn red" onclick="toggleBan(true)">🚫 بن کردن از ربات</button>`}
-      <button class="btn ghost" onclick="openUser(${u.user_id})">🔄</button></div></div>
-    ${u.banned ? '<div class="warn" style="margin:0 0 12px">🚫 این کاربر بن است: ربات برایش کار نمی‌کند، کسی نمی‌تواند به او حمله کند یا پول انتقال دهد.</div>' : ''}
-    <table><thead><tr><th>مورد</th><th>فعلی</th><th>مقدار</th><th></th></tr></thead><tbody>
-      ${adjRow('💰 موجودی', 'coins', fmt(u.balance))}${adjRow('🏦 بانک', 'bank', fmt(u.bank))}${adjRow('⭐ لول', 'levels', fmt(u.level))}${adjRow('✨ XP', 'xp', fmt(u.xp))}</tbody></table>
-    ${u.gifts.length ? `<p class="muted">🎁 کدهای استفاده‌شده: ${u.gifts.map(g => '<code>' + esc(g.code) + '</code>').join(' ')}</p>` : ''}</div>
-    <div class="grid2">${tbl('🏠 ملک‌ها', CAT.properties, u.properties, 'property', CAT.max_per_key)}${tbl('👷 کارگرها', CAT.workers, u.workers, 'worker', CAT.max_per_key)}</div>
-    ${tbl('💀 اینونتوری بازار سیاه', CAT.items, u.items, 'item', 0)}`;
-}
-async function toggleBan(ban) {
-  if (!CUR) return;
-  if (ban && !confirm('کاربر ' + (CUR.first_name || CUR.user_id) + ' از ربات بن شود؟\nاگر در صف یا بازی باشد، پول صف برمی‌گردد و بازی را می‌بازد.')) return;
-  try { const d = await api(ban ? 'ban' : 'unban', { user_id: CUR.user_id }); CUR = d.user; renderUser(); toast(ban ? '🚫 کاربر بن شد' : '✅ بن برداشته شد', 'ok'); }
-  catch (e) { toast(e.message, 'err'); }
-}
-async function adj(kind, key, sign) {
-  const n = num($(`#a-${kind}-${key}`).value);
-  if (!n) { toast('مقدار را وارد کن', 'err'); return; }
-  try { const d = await api('adjust', { user_id: CUR.user_id, kind, key, amount: sign * n }); CUR = d.user; renderUser(); toast('✅ ' + d.message, 'ok'); }
-  catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── کد هدیه ── */
-async function createGift() {
-  try {
-    const d = await api('gifts/create', { code: $('#g-code').value, rewards: collectRewards('g'), max_uses: num($('#g-max').value), min_level: num($('#g-minlvl').value),
-      expires_hours: num($('#g-exp').value), note: $('#g-note').value });
-    toast('✅ کد ساخته شد: ' + d.code, 'ok');
-    ['#g-code', '#g-coins', '#g-bank', '#g-levels', '#g-xp', '#g-vip', '#g-max', '#g-minlvl', '#g-exp', '#g-note'].forEach(s => $(s).value = '');
-    RB.g = { properties: {}, workers: {}, items: {} }; renderChips('g'); loadGifts(); loadStats();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function loadGifts() {
-  try {
-    const d = await api('gifts/list'); const now = Date.now() / 1000;
-    $('#g-list').innerHTML = d.gifts.length ? d.gifts.map(g => {
-      const expired = g.expires_at && g.expires_at < now;
-      return `<tr><td><code>${esc(g.code)}</code><br><span class="muted">هدیه زر ${esc(g.code)}</span>${g.note ? '<br><span class="muted">📝 ' + esc(g.note) + '</span>' : ''}</td>
-        <td style="white-space:pre-line;font-size:12.5px">${esc(g.rewards_text)}</td><td>${fmt(g.used)} / ${g.max_uses ? fmt(g.max_uses) : '∞'}</td>
-        <td class="muted">${g.min_level ? 'لول ' + fmt(g.min_level) + '+' : '—'}<br>${g.expires_at ? (expired ? '⌛ منقضی' : 'تا ' + dt(g.expires_at)) : 'همیشگی'}</td>
-        <td><span class="pill ${g.active && !expired ? 'ok' : 'no'}">${g.active ? (expired ? 'منقضی' : 'فعال') : 'غیرفعال'}</span></td>
-        <td style="white-space:nowrap"><button class="btn ghost sm" onclick="giftAct('toggle','${esc(g.code)}')">${g.active ? '⏸' : '▶️'}</button> <button class="btn red sm" onclick="giftAct('delete','${esc(g.code)}')">🗑</button></td></tr>`;
-    }).join('') : '<tr><td colspan="6" class="muted">هنوز کدی ساخته نشده</td></tr>';
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function giftAct(act, code) {
-  if (act === 'delete' && !confirm('کد ' + code + ' حذف شود؟')) return;
-  try { await api('gifts/' + act, { code }); loadGifts(); loadStats(); } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── فروشگاه ── */
-let PRODUCTS = [];
-async function loadProducts() {
-  try {
-    const d = await api('shop/products'); PRODUCTS = d.products;
-    $('#s-card').value = d.card_number || ''; $('#s-holder').value = d.card_holder || '';
-    $('#p-list').innerHTML = PRODUCTS.length ? PRODUCTS.map(p => `<tr><td><b>${esc(p.title)}</b>${p.description ? '<br><span class="muted">' + esc(p.description) + '</span>' : ''}</td>
-      <td style="white-space:pre-line;font-size:12.5px">${esc(p.rewards_text)}</td>
-      <td style="white-space:nowrap">${p.price_toman ? '💳 ' + fmt(p.price_toman) + ' ت' : ''}${p.price_toman && p.price_stars ? '<br>' : ''}${p.price_stars ? '⭐ ' + fmt(p.price_stars) : ''}</td>
-      <td>${fmt(p.sold)}</td><td><span class="pill ${p.active ? 'ok' : 'no'}">${p.active ? 'فعال' : 'غیرفعال'}</span></td>
-      <td style="white-space:nowrap"><button class="btn ghost sm" onclick="editProduct(${p.id})">✏️</button> <button class="btn ghost sm" onclick="prodAct('toggle',${p.id})">${p.active ? '⏸' : '▶️'}</button> <button class="btn red sm" onclick="prodAct('delete',${p.id})">🗑</button></td></tr>`).join('')
-      : '<tr><td colspan="6" class="muted">هنوز محصولی اضافه نشده</td></tr>';
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function saveSettings() {
-  try { await api('shop/settings', { card_number: $('#s-card').value, card_holder: $('#s-holder').value }); toast('✅ ذخیره شد', 'ok'); } catch (e) { toast(e.message, 'err'); }
-}
-function resetProduct() {
-  ['#p-id', '#p-title', '#p-toman', '#p-stars', '#p-sort', '#p-coins', '#p-bank', '#p-levels', '#p-xp', '#p-vip', '#p-desc'].forEach(s => $(s).value = '');
-  RB.p = { properties: {}, workers: {}, items: {} }; renderChips('p');
-  $('#p-form-title').textContent = '➕ افزودن محصول'; $('#p-cancel').classList.add('hidden');
-}
-function editProduct(id) {
-  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
-  const r = p.rewards || {};
-  $('#p-id').value = p.id; $('#p-title').value = p.title; $('#p-desc').value = p.description; $('#p-toman').value = p.price_toman || ''; $('#p-stars').value = p.price_stars || '';
-  $('#p-sort').value = p.sort || ''; $('#p-coins').value = r.coins || ''; $('#p-bank').value = r.bank || ''; $('#p-levels').value = r.levels || ''; $('#p-xp').value = r.xp || ''; $('#p-vip').value = r.vip_days || '';
-  RB.p = { properties: Object.assign({}, r.properties), workers: Object.assign({}, r.workers), items: Object.assign({}, r.items) }; renderChips('p');
-  $('#p-form-title').textContent = '✏️ ویرایش محصول #' + p.id; $('#p-cancel').classList.remove('hidden');
-  window.scrollTo({ top: $('#p-form-title').offsetTop - 20, behavior: 'smooth' });
-}
-async function saveProduct() {
-  try {
-    await api('shop/save', { id: num($('#p-id').value), title: $('#p-title').value, description: $('#p-desc').value, price_toman: num($('#p-toman').value),
-      price_stars: num($('#p-stars').value), sort: num($('#p-sort').value), rewards: collectRewards('p') });
-    toast('✅ محصول ذخیره شد', 'ok'); resetProduct(); loadProducts();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function prodAct(act, id) {
-  if (act === 'delete' && !confirm('محصول حذف شود؟')) return;
-  try { await api('shop/' + act, { id }); loadProducts(); } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── سفارش‌ها ── */
-const ST = { pending: ['⭐ فاکتور صادرشده', 'wait'], awaiting_receipt: ['📸 منتظر رسید', 'wait'], review: ['🕵️ بررسی', 'wait'], paid: ['✅ پرداخت‌شده', 'ok'], rejected: ['❌ رد شده', 'no'], cancelled: ['لغو شده', ''] };
-async function loadOrders() {
-  try {
-    const d = await api('shop/orders', { status: $('#o-filter').value });
-    const b = $('#ord-badge'); b.textContent = fmt(d.review_count); b.classList.toggle('hidden', !d.review_count);
-    $('#o-list').innerHTML = d.orders.length ? d.orders.map(o => {
-      const st = ST[o.status] || [o.status, ''];
-      const canAct = ['review', 'awaiting_receipt'].includes(o.status);
-      return `<tr><td>${o.id}</td><td>${esc(o.name || '—')}${o.username ? ' <span class="muted">@' + esc(o.username) + '</span>' : ''}<br><span class="muted">${o.user_id}</span></td>
-        <td>${esc(o.title)}</td><td style="white-space:nowrap">${o.method === 'stars' ? '⭐ ' + fmt(o.amount) : '💳 ' + fmt(o.amount) + ' ت'}</td>
-        <td><span class="pill ${st[1]}">${st[0]}</span></td><td class="muted">${dt(o.created_at)}</td>
-        <td style="white-space:nowrap">${o.receipt ? `<a href="/admin/receipt/${o.id}" target="_blank">🖼 رسید</a> ` : ''}${canAct ? `<button class="btn green sm" onclick="orderAct('approve',${o.id})">✅</button> <button class="btn red sm" onclick="orderAct('reject',${o.id})">❌</button>` : ''}</td></tr>`;
-    }).join('') : '<tr><td colspan="7" class="muted">سفارشی نیست</td></tr>';
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function orderAct(act, id) {
-  if (!confirm(act === 'approve' ? 'سفارش #' + id + ' تأیید و تحویل شود؟' : 'سفارش #' + id + ' رد شود؟')) return;
-  try { await api('shop/' + act, { id }); toast('✅ انجام شد', 'ok'); loadOrders(); } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── ادمین‌ها ── */
-const ROLE = { owner: ['👑 مالک', 'wait'], env: ['⚙️ تنظیمات سرور', ''], panel: ['🛡 ادمین', 'ok'] };
-async function loadAdmins() {
-  try {
-    const d = await api('admins/list');
-    $('#ad-list').innerHTML = d.admins.length ? d.admins.map(a => {
-      const r = ROLE[a.role] || [a.role, ''];
-      return `<tr><td><b>${esc(a.name || '—')}</b>${a.username ? ' <span class="muted">@' + esc(a.username) + '</span>' : ''}</td>
-        <td><code>${a.user_id}</code></td><td><span class="pill ${r[1]}">${r[0]}</span></td>
-        <td class="muted">${esc(a.note || '—')}</td><td class="muted">${a.added_at ? dt(a.added_at) : '—'}</td>
-        <td>${a.removable ? `<button class="btn red sm" onclick="removeAdmin(${a.user_id})">🗑 حذف</button>` : ''}</td></tr>`;
-    }).join('') : '<tr><td colspan="6" class="muted">ادمینی ثبت نشده</td></tr>';
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function addAdmin() {
-  const id = num($('#ad-id').value);
-  if (!id) { toast('آیدی عددی را وارد کن', 'err'); return; }
-  let name = '';
-  try { const u = await api('user', { user_id: id }); name = u.user.first_name || ''; }
-  catch (e) { toast(e.message, 'err'); return; }
-  if (!confirm('«' + (name || id) + '» با آیدی ' + id + ' ادمین ربات شود؟')) return;
-  try {
-    await api('admins/add', { user_id: id, note: $('#ad-note').value });
-    toast('🛡 ادمین اضافه شد', 'ok'); $('#ad-id').value = ''; $('#ad-note').value = ''; loadAdmins();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function removeAdmin(id) {
-  if (!confirm('دسترسی ادمین ' + id + ' برداشته شود؟')) return;
-  try { await api('admins/remove', { user_id: id }); toast('✅ ادمین حذف شد', 'ok'); loadAdmins(); }
-  catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── VIP ── */
-async function loadVips() {
-  try {
-    const d = await api('vip/list');
-    $('#v-list').innerHTML = d.vips.length ? d.vips.map(v => `<tr>
-      <td><b>${esc(v.name || '—')}</b>${v.username ? ' <span class="muted">@' + esc(v.username) + '</span>' : ''}</td>
-      <td><code>${v.user_id}</code></td>
-      <td><b>${v.active ? fmt(v.days_left) + ' روز' : '—'}</b></td>
-      <td class="muted">${dt(v.expires_at)}</td>
-      <td><span class="pill ${v.active ? 'ok' : 'no'}">${v.active ? '👑 فعال' : 'منقضی'}</span></td>
-      <td class="muted">${esc(v.note || '—')}</td>
-      <td style="white-space:nowrap"><button class="btn ghost sm" onclick="$('#v-id').value=${v.user_id};$('#v-days').value=30">➕ تمدید</button> <button class="btn red sm" onclick="removeVip(${v.user_id})">🗑</button></td>
-    </tr>`).join('') : '<tr><td colspan="7" class="muted">کاربر VIP ثبت نشده</td></tr>';
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
-}
-async function saveVip() {
-  const id = num($('#v-id').value), days = num($('#v-days').value);
-  if (!id || !days) { toast('آیدی عددی و تعداد روز را وارد کن', 'err'); return; }
-  try {
-    const d = await api('vip/set', { user_id: id, days, note: $('#v-note').value });
-    toast('👑 اشتراک VIP فعال شد (' + fmt(d.days_left) + ' روز باقی‌مانده)', 'ok');
-    $('#v-id').value = ''; $('#v-note').value = ''; loadVips(); loadStats();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function removeVip(id) {
-  if (!confirm('اشتراک VIP کاربر ' + id + ' حذف شود؟')) return;
-  try { await api('vip/remove', { user_id: id }); toast('✅ VIP حذف شد', 'ok'); loadVips(); loadStats(); } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── کنترل بازی‌ها، بخش‌ها و متن‌ها ── */
-const TEXT_KEYS = ['section_off', 'bot_off_msg', 'miniapp_hero_title', 'miniapp_hero_sub', 'casino_text', 'shop_text', 'help_extra', 'auto_text',
-  'btn_bank', 'btn_prop', 'btn_worker', 'btn_casino', 'btn_mission', 'btn_transfer', 'btn_kabareh', 'btn_lb', 'btn_bm', 'btn_shop', 'btn_auto', 'btn_help'];
-async function loadControls() {
-  try {
-    const d = await api('controls/get');
-    $('#ctrl-games').innerHTML = d.games.map(g => `<label class="titem ${g.disabled ? 'off' : ''}"><span>${g.emoji} ${esc(g.name)}</span>
-      <input type="checkbox" data-cg="${g.key}" ${g.disabled ? '' : 'checked'} onchange="this.parentElement.classList.toggle('off',!this.checked)"></label>`).join('');
-    $('#ctrl-sections').innerHTML = d.sections.map(s => `<label class="titem ${s.disabled ? 'off' : ''}"><span>${esc(s.name)}</span>
-      <input type="checkbox" data-cs="${s.key}" ${s.disabled ? '' : 'checked'} onchange="this.parentElement.classList.toggle('off',!this.checked)"></label>`).join('');
-    TEXT_KEYS.forEach(k => { const el = $('#tx-' + k); if (el) el.value = (d.texts && d.texts[k]) || ''; });
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
-}
-async function saveControls() {
-  const disabled_games = [...document.querySelectorAll('[data-cg]')].filter(i => !i.checked).map(i => i.dataset.cg);
-  const disabled_sections = [...document.querySelectorAll('[data-cs]')].filter(i => !i.checked).map(i => i.dataset.cs);
-  const texts = {};
-  TEXT_KEYS.forEach(k => { const el = $('#tx-' + k); if (el && el.value.trim()) texts[k] = el.value.trim(); });
-  try {
-    await api('controls/save', { disabled_games, disabled_sections, texts });
-    toast('✅ تنظیمات و متن‌ها ذخیره شد', 'ok');
-  } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── دیزاین و رنگ دکمه‌ها ── */
-const DESIGN_FIELDS = [
-  ['btn_primary', 'رنگ دکمه اصلی / تب فعال'],
-  ['btn_gold', 'رنگ دکمه طلایی / شروع بازی'],
-  ['btn_green', 'رنگ دکمه سبز / برداشت و تأیید'],
-  ['btn_blue', 'رنگ آبی / جزئیات'],
-  ['btn_gold_text', 'رنگ متن دکمه طلایی'],
-  ['bg_color', 'رنگ پس‌زمینه'],
-];
-const PRESETS = {
-  classic: { btn_primary: '#e11d48', btn_gold: '#f5c451', btn_green: '#10b981', btn_blue: '#38bdf8', btn_gold_text: '#1b1200', bg_color: '#07070c' },
-  purple:  { btn_primary: '#9333ea', btn_gold: '#f472b6', btn_green: '#22c55e', btn_blue: '#60a5fa', btn_gold_text: '#1f0524', bg_color: '#0b0614' },
-  emerald: { btn_primary: '#059669', btn_gold: '#fbbf24', btn_green: '#34d399', btn_blue: '#2dd4bf', btn_gold_text: '#052014', bg_color: '#040d0a' },
-  ocean:   { btn_primary: '#2563eb', btn_gold: '#38bdf8', btn_green: '#10b981', btn_blue: '#818cf8', btn_gold_text: '#031526', bg_color: '#050a14' },
-  sunset:  { btn_primary: '#ea580c', btn_gold: '#facc15', btn_green: '#22c55e', btn_blue: '#fb7185', btn_gold_text: '#240f02', bg_color: '#0f0805' },
-};
-let CUR_DESIGN = Object.assign({}, PRESETS.classic);
-const MENU_COLORS = [['', 'بدون رنگ'], ['🔴', '🔴 قرمز'], ['🟠', '🟠 نارنجی'], ['🟡', '🟡 زرد'], ['🟢', '🟢 سبز'], ['🔵', '🔵 آبی'], ['🟣', '🟣 بنفش'], ['🟤', '🟤 قهوه‌ای'], ['⚫', '⚫ مشکی'], ['⚪', '⚪ سفید']];
-let CUR_MENU_COLORS = {};
-let MENU_BTNS = [];
-function renderMenuColorsGrid() {
-  $('#menu-colors-grid').innerHTML = MENU_BTNS.map(b => `<div class="cbox">
-    <span style="font-size:22px;flex:none" id="mc-prev-${b.key}">${CUR_MENU_COLORS[b.key] || '⬜'}</span>
-    <div style="flex:1;min-width:0"><div style="font-size:12.5px;font-weight:700">${esc(b.label)}</div>
-    <select id="mc-${b.key}" onchange="onMenuColor('${b.key}',this.value)" style="width:100%;margin-top:4px">
-      ${MENU_COLORS.map(([v, l]) => `<option value="${v}" ${(CUR_MENU_COLORS[b.key] || '') === v ? 'selected' : ''}>${l}</option>`).join('')}
-    </select></div></div>`).join('');
-}
-function onMenuColor(k, v) { CUR_MENU_COLORS[k] = v; const p = $('#mc-prev-' + k); if (p) p.textContent = v || '⬜'; }
-function renderDesignGrid() {
-  $('#design-grid').innerHTML = DESIGN_FIELDS.map(([k, lbl]) => `<div class="cbox">
-    <input type="color" id="dc-${k}" value="${CUR_DESIGN[k]}" oninput="onPickColor('${k}',this.value)">
-    <div style="flex:1"><div style="font-size:12.5px;font-weight:700">${lbl}</div>
-    <input type="text" id="dt-${k}" value="${CUR_DESIGN[k]}" oninput="onHexColor('${k}',this.value)"></div></div>`).join('');
-  applyAdminDesign(CUR_DESIGN);
-  const pb = $('#design-preview'); if (pb) pb.style.background = CUR_DESIGN.bg_color;
-}
-function onPickColor(k, v) { CUR_DESIGN[k] = v; const t = $('#dt-' + k); if (t) t.value = v; applyAdminDesign(CUR_DESIGN); $('#design-preview').style.background = CUR_DESIGN.bg_color; }
-function onHexColor(k, v) { if (/^#[0-9a-fA-F]{6}$/.test(v.trim())) { CUR_DESIGN[k] = v.trim(); const c = $('#dc-' + k); if (c) c.value = v.trim(); applyAdminDesign(CUR_DESIGN); $('#design-preview').style.background = CUR_DESIGN.bg_color; } }
-function applyPreset(name) { if (!PRESETS[name]) return; CUR_DESIGN = Object.assign({}, PRESETS[name]); renderDesignGrid(); }
-async function loadDesign() {
-  try {
-    const d = await api('design/get');
-    CUR_DESIGN = Object.assign({}, PRESETS.classic, d.design || {});
-    renderDesignGrid();
-    CUR_MENU_COLORS = Object.assign({}, d.menu_colors || {});
-    MENU_BTNS = d.menu_buttons || [];
-    renderMenuColorsGrid();
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
-}
-async function saveDesign(reset) {
-  try {
-    const d = await api('design/save', reset ? { reset: true } : { design: CUR_DESIGN, menu_colors: CUR_MENU_COLORS });
-    CUR_DESIGN = Object.assign({}, d.design);
-    CUR_MENU_COLORS = Object.assign({}, d.menu_colors || {});
-    renderDesignGrid();
-    renderMenuColorsGrid();
-    toast(reset ? '↩️ دیزاین و رنگ دکمه‌ها به پیش‌فرض برگشت' : '🎨 دیزاین و رنگ دکمه‌های منوی اصلی ذخیره و اعمال شد', 'ok');
-  } catch (e) { toast(e.message, 'err'); }
-}
-
-/* ── آیتم‌ها و قیمت‌های بازی ── */
-let GAME_ITEMS = { property: [], worker: [], item: [] }, GAME_CAT = 'property';
-const GC_LABEL = { property: '🏠 ملک', worker: '👷 کارگر', item: '💀 آیتم بازار سیاه' };
-const TYPE_LABEL = { launcher: '🚀 وسیله شلیک', projectile: '💥 مهمات', defense: '🛡️ دفاعی', timed: '⏱ ساعتی' };
-function giExtra(it) {
-  if (it.type === 'projectile') return '💥 تخریب ' + fmt(Math.round((it.damage || 0) * 100)) + '٪';
-  if (it.type === 'defense') return '🛡️ دفاع ' + fmt(Math.round((it.defense_chance || 0) * 100)) + '٪';
-  if (it.type === 'launcher') return '🚀 شلیک: ' + ((it.launches || []).length) + ' نوع مهمات';
-  if (it.type === 'timed') return '⏱ ساعتی — ' + (it.timed_kind === 'shield' ? '🛡️ ابر سپر (دفع ۸۵٪)' : '👑 هیتلر (ضدحمله خودکار)');
-  return '📈 درآمد ' + fmt(it.income || 0) + ' /روز';
-}
-async function loadGameItems() {
-  try {
-    const [d, s] = await Promise.all([api('gameitems/list'), api('gamesettings/get')]);
-    GAME_ITEMS = d.items || { property: [], worker: [], item: [] };
-    $('#gs-minbet').value = s.settings.min_bet; $('#gs-maxbet').value = s.settings.max_bet;
-    $('#gs-bankrate').value = s.settings.bank_rate; $('#gs-whbase').value = s.settings.warehouse_base;
-    renderGameItemsList();
-    syncGameItemForm();
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
-}
-function renderGameItemsList() {
-  const list = GAME_ITEMS[GAME_CAT] || [];
-  $('#gi-list').innerHTML = list.length ? list.map(it => `<tr>
-    <td><b>${esc(it.emoji || '')} ${esc(it.name)}</b><br><span class="muted">${esc(it._key)}${it.type ? ' · ' + (TYPE_LABEL[it.type] || it.type) : ''}</span></td>
-    <td style="white-space:nowrap">💰 ${fmt(it.price || 0)}</td>
-    <td class="muted">${giExtra(it)}</td>
-    <td><span class="pill ${it._active ? 'ok' : 'no'}">${it._active ? 'فعال' : 'غیرفعال'}</span></td>
-    <td style="white-space:nowrap"><button class="btn ghost sm" onclick="editGameItem('${it._key}')">✏️</button> <button class="btn ${it._active ? 'red' : 'green'} sm" onclick="toggleGameItem('${it._key}')">${it._active ? '⏸' : '▶️'}</button></td>
-  </tr>`).join('') : '<tr><td colspan="5" class="muted">آیتمی در این دسته ثبت نشده</td></tr>';
-}
-document.querySelectorAll('[data-gc]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('[data-gc]').forEach(x => x.classList.toggle('on', x === b));
-  GAME_CAT = b.dataset.gc;
-  resetGameItemForm();
-  renderGameItemsList();
-  syncGameItemForm();
-});
-function syncGameItemForm() {
-  const isItem = GAME_CAT === 'item';
-  const t = $('#gi-type').value;
-  $('#gi-income-wrap').style.display = isItem ? 'none' : '';
-  $('#gi-type-wrap').style.display = isItem ? '' : 'none';
-  $('#gi-timedkind-wrap').style.display = isItem && t === 'timed' ? '' : 'none';
-  $('#gi-damage-wrap').style.display = isItem && t === 'projectile' ? '' : 'none';
-  $('#gi-defchance-wrap').style.display = isItem && t === 'defense' ? '' : 'none';
-  $('#gi-launches-wrap').style.display = isItem && t === 'launcher' ? '' : 'none';
-  $('#gi-deftype-wrap').style.display = isItem && t === 'projectile' ? '' : 'none';
-  $('#gi-defagainst-wrap').style.display = isItem && t === 'defense' ? '' : 'none';
-  $('#gi-command-wrap').style.display = isItem && t === 'projectile' ? '' : 'none';
-  $('#gi-cmd-note').style.display = isItem && t === 'projectile' ? '' : 'none';
-  $('#gi-key-in').disabled = !!$('#gi-key').value;
-}
-function resetGameItemForm() {
-  ['#gi-key', '#gi-key-in', '#gi-name', '#gi-emoji', '#gi-price', '#gi-income', '#gi-damage', '#gi-defchance', '#gi-launches', '#gi-deftype', '#gi-defagainst', '#gi-command', '#gi-timedkind'].forEach(s => $(s).value = '');
-  $('#gi-type').value = 'launcher';
-  $('#gi-form-title').textContent = '➕ افزودن ' + GC_LABEL[GAME_CAT] + ' جدید';
-  $('#gi-cancel').classList.add('hidden');
-  syncGameItemForm();
-}
-function editGameItem(key) {
-  const it = (GAME_ITEMS[GAME_CAT] || []).find(x => x._key === key);
-  if (!it) return;
-  $('#gi-key').value = key;
-  $('#gi-key-in').value = key;
-  $('#gi-name').value = it.name || '';
-  $('#gi-emoji').value = it.emoji || '';
-  $('#gi-price').value = it.price || '';
-  $('#gi-income').value = it.income || '';
-  $('#gi-type').value = it.type || 'launcher';
-  $('#gi-damage').value = it.damage != null ? it.damage : '';
-  $('#gi-defchance').value = it.defense_chance != null ? it.defense_chance : '';
-  $('#gi-launches').value = (it.launches || []).join(', ');
-  $('#gi-deftype').value = it.defense_type || '';
-  $('#gi-defagainst').value = it.defends_against || '';
-  $('#gi-command').value = it.command || '';
-  $('#gi-timedkind').value = it.timed_kind || '';
-  $('#gi-form-title').textContent = '✏️ ویرایش ' + GC_LABEL[GAME_CAT] + ' «' + (it.name || key) + '»';
-  $('#gi-cancel').classList.remove('hidden');
-  syncGameItemForm();
-  window.scrollTo({ top: $('#gi-form-title').offsetTop - 20, behavior: 'smooth' });
-}
-async function saveGameItem() {
-  const key = ($('#gi-key').value || $('#gi-key-in').value || '').trim();
-  if (!key) { toast('کلید آیتم را وارد کن', 'err'); return; }
-  const data = { name: $('#gi-name').value, emoji: $('#gi-emoji').value, price: num($('#gi-price').value) };
-  if (GAME_CAT === 'item') {
-    const t = $('#gi-type').value;
-    data.type = t;
-    if (t === 'timed') {
-      data.timed_kind = $('#gi-timedkind').value;
-    } else if (t === 'projectile') {
-      data.damage = parseFloat($('#gi-damage').value);
-      data.defense_type = $('#gi-deftype').value;
-      data.command = $('#gi-command').value;
-    } else if (t === 'defense') {
-      data.defense_chance = parseFloat($('#gi-defchance').value);
-      data.defends_against = $('#gi-defagainst').value;
-    } else if (t === 'launcher') {
-      data.launches = $('#gi-launches').value;
-    }
-  } else {
-    data.income = num($('#gi-income').value);
-  }
-  try {
-    await api('gameitems/save', { category: GAME_CAT, key, data });
-    toast('✅ آیتم ذخیره شد', 'ok');
-    resetGameItemForm();
-    loadGameItems();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function toggleGameItem(key) {
-  try { await api('gameitems/toggle', { category: GAME_CAT, key }); loadGameItems(); }
-  catch (e) { toast(e.message, 'err'); }
-}
-async function saveGameSettings() {
-  try {
-    await api('gamesettings/save', { settings: {
-      min_bet: num($('#gs-minbet').value), max_bet: num($('#gs-maxbet').value),
-      bank_rate: parseFloat($('#gs-bankrate').value), warehouse_base: num($('#gs-whbase').value) } });
-    toast('✅ تنظیمات قیمت‌ها ذخیره شد', 'ok');
-  } catch (e) { toast(e.message, 'err'); }
-}
-/* ── نسخه‌ی نهایی: آیتم‌ها، حمله خودکار، ساعت‌ها و کاربر ── */
-GC_LABEL.auto = '⚔️ حمله خودکار';
-function giExtra(it) {
-  if (it.type === 'projectile') return '💥 تخریب ' + fmt(Math.round((it.damage || 0) * 100)) + '٪ · دستور: ' + esc(it.command || '—');
-  if (it.type === 'defense') return '🛡️ دفاع ' + fmt(Math.round((it.defense_chance || 0) * 100)) + '٪';
-  if (it.type === 'launcher') return '🚀 شلیک: ' + ((it.launches || []).length) + ' نوع مهمات';
-  if (it.type === 'timed' || GAME_CAT === 'auto') return '⏱ ' + (it.timed_kind === 'shield' ? '🛡️ ابر سپر' : '👑 فرمانده هیتلر') + ' (ساعتی) · فروش در ' + ((it.place || (it.timed_kind === 'shield' ? 'market' : 'auto')) === 'market' ? '💀 بازار سیاه' : '⚔️ حمله خودکار');
-  return '📈 درآمد ' + fmt(it.income || 0) + ' /روز';
-}
-function renderGameItemsList() {
-  const list = GAME_ITEMS[GAME_CAT] || [];
-  $('#gi-list').innerHTML = list.length ? list.map(it => `<tr>
-    <td><b>${esc(it.emoji || '')} ${esc(it.name)}</b><br><span class="muted">${esc(it._key)}${it.type ? ' · ' + (TYPE_LABEL[it.type] || it.type) : ''}</span>
-      ${it.market === false ? '<br><span class="pill wait">🔒 فقط از فروشگاه</span>' : ''}${giShopBtns(it)}</td>
-    <td style="white-space:nowrap">💰 ${fmt(it.price || 0)}${GAME_CAT === 'auto' ? ' <span class="muted">/ساعت</span>' : ''}</td>
-    <td class="muted">${giExtra(it)}</td>
-    <td><span class="pill ${it._active ? 'ok' : 'no'}">${it._active ? 'فعال' : 'غیرفعال'}</span></td>
-    <td style="white-space:nowrap"><button class="btn ghost sm" onclick="editGameItem('${it._key}')">✏️</button>
-      <button class="btn ${it._active ? 'red' : 'green'} sm" onclick="toggleGameItem('${it._key}')">${it._active ? '⏸' : '▶️'}</button>
-      <button class="btn red sm" onclick="deleteGameItem('${it._key}')">🗑</button></td></tr>`).join('')
-    : '<tr><td colspan="5" class="muted">آیتمی در این دسته ثبت نشده</td></tr>';
-}
-function syncGameItemForm() {
-  const cat = GAME_CAT, t = $('#gi-type').value;
-  const opt = $('#gi-type').querySelector('option[value=timed]'); if (opt) opt.remove();
-  const show = (id, on) => { const el = $(id); if (el) el.style.display = on ? '' : 'none'; };
-  const isItem = cat === 'item', isAuto = cat === 'auto', isEcon = cat === 'property' || cat === 'worker';
-  show('#gi-income-wrap', isEcon);
-  show('#gi-type-wrap', isItem);
-  show('#gi-timedkind-wrap', isAuto);
-  show('#gi-place-wrap', isAuto);
-  show('#gi-market-wrap', isItem);
-  show('#gi-damage-wrap', isItem && t === 'projectile');
-  show('#gi-defchance-wrap', isItem && t === 'defense');
-  show('#gi-launches-wrap', false);
-  renderLinks();
-  show('#gi-deftype-wrap', isItem && t === 'projectile');
-  show('#gi-defagainst-wrap', isItem && t === 'defense');
-  show('#gi-command-wrap', isItem && t === 'projectile');
-  show('#gi-cmd-note', isItem && t === 'projectile');
-  const pl = $('#gi-price').closest('label'); if (pl) pl.childNodes[0].textContent = isAuto ? 'قیمت هر ساعت' : 'قیمت';
-  $('#gi-key-in').disabled = !!$('#gi-key').value;
-}
-function resetGameItemForm() {
-  ['#gi-key', '#gi-key-in', '#gi-name', '#gi-emoji', '#gi-price', '#gi-income', '#gi-damage', '#gi-defchance', '#gi-launches', '#gi-deftype', '#gi-defagainst', '#gi-command'].forEach(s => $(s).value = '');
-  $('#gi-timedkind').value = 'hitler';
-  $('#gi-place').value = 'auto';
-  $('#gi-market').checked = true;
-  $('#gi-type').value = 'launcher';
-  $('#gi-form-title').textContent = '➕ افزودن ' + (GC_LABEL[GAME_CAT] || 'آیتم') + ' جدید';
-  $('#gi-cancel').classList.add('hidden');
-  syncGameItemForm();
-}
-function editGameItem(key) {
-  const it = (GAME_ITEMS[GAME_CAT] || []).find(x => x._key === key);
-  if (!it) return;
-  $('#gi-key').value = key; $('#gi-key-in').value = key;
-  $('#gi-name').value = it.name || ''; $('#gi-emoji').value = it.emoji || ''; $('#gi-price').value = it.price || ''; $('#gi-income').value = it.income || '';
-  $('#gi-type').value = it.type && it.type !== 'timed' ? it.type : 'launcher';
-  $('#gi-timedkind').value = it.timed_kind || 'hitler';
-  $('#gi-place').value = it.place || (it.timed_kind === 'shield' ? 'market' : 'auto');
-  $('#gi-market').checked = it.market !== false;
-  $('#gi-damage').value = it.damage != null ? it.damage : '';
-  $('#gi-defchance').value = it.defense_chance != null ? it.defense_chance : '';
-  $('#gi-launches').value = (it.launches || []).join(', ');
-  $('#gi-deftype').value = it.defense_type || '';
-  $('#gi-defagainst').value = it.defends_against || '';
-  $('#gi-command').value = it.command || '';
-  $('#gi-form-title').textContent = '✏️ ویرایش «' + (it.name || key) + '»';
-  $('#gi-cancel').classList.remove('hidden');
-  syncGameItemForm();
-  window.scrollTo({ top: $('#gi-form-title').offsetTop - 20, behavior: 'smooth' });
-}
-async function saveGameItem() {
-  const key = ($('#gi-key').value || $('#gi-key-in').value || '').trim();
-  if (!key) { toast('کلید آیتم را وارد کن', 'err'); return; }
-  const data = { name: $('#gi-name').value, emoji: $('#gi-emoji').value, price: num($('#gi-price').value) };
-  if (GAME_CAT === 'auto') {
-    data.timed_kind = $('#gi-timedkind').value;
-    data.place = $('#gi-place').value;
-  } else if (GAME_CAT === 'item') {
-    const t = $('#gi-type').value; data.type = t; data.market = $('#gi-market').checked;
-    if (t === 'projectile') data.launchers = linkKeys();
-    if (t === 'projectile') { data.damage = parseFloat($('#gi-damage').value); data.defense_type = $('#gi-deftype').value; data.command = $('#gi-command').value; }
-    else if (t === 'defense') { data.defense_chance = parseFloat($('#gi-defchance').value); data.defends_against = $('#gi-defagainst').value; }
-    else if (t === 'launcher') { data.launches = $('#gi-launches').value; }
-  } else {
-    data.income = num($('#gi-income').value);
-  }
-  try {
-    await api('gameitems/save', { category: GAME_CAT, key, data });
-    toast('✅ آیتم ذخیره شد', 'ok');
-    resetGameItemForm(); loadGameItems();
-  } catch (e) { toast(e.message, 'err'); }
-}
-async function deleteGameItem(key) {
-  if (!confirm('آیتم «' + key + '» از همه‌جا حذف شود؟\nاز فروشگاه، کدهای هدیه و دارایی کاربران هم پاک می‌شود و قابل برگشت نیست.')) return;
-  try {
-    const d = await api('gameitems/delete', { key, purge: true });
-    const s = d.stats || {};
-    toast('🗑 حذف شد — دارایی کاربران: ' + fmt(s.users || 0) + ' · فروشگاه: ' + fmt(s.shop || 0) + ' · هدیه: ' + fmt(s.gifts || 0), 'ok');
-    resetGameItemForm(); loadGameItems();
-  } catch (e) { toast(e.message, 'err'); }
-}
-function builderHtml(px) {
-  return `<div class="row" style="margin-top:12px">
-    <select id="${px}-type" onchange="fillKeys('${px}')"><option value="properties">🏠 ملک</option><option value="workers">👷 کارگر</option><option value="items">💀 بازار سیاه</option><option value="timed">⚔️ ساعت (هیتلر / ابر سپر)</option></select>
-    <select id="${px}-key" style="flex:1"></select><input id="${px}-n" inputmode="numeric" value="1" style="width:80px;text-align:center"><span class="muted" id="${px}-nlbl">عدد</span>
-    <button class="btn ghost" onclick="addReward('${px}')">افزودن</button></div><div class="chips" id="${px}-chips"></div>`;
-}
-function fillKeys(px) {
-  if (!CAT) return;
-  const t = $('#' + px + '-type').value;
-  $('#' + px + '-key').innerHTML = (CAT[t] || []).map(i => `<option value="${i.key}">${i.emoji} ${esc(i.name)}</option>`).join('');
-  const l = $('#' + px + '-nlbl'); if (l) l.textContent = t === 'timed' ? 'ساعت' : 'عدد';
-}
-function addReward(px) {
-  const t = $('#' + px + '-type').value, k = $('#' + px + '-key').value, n = num($('#' + px + '-n').value);
-  if (!k || !n) return;
-  RB[px][t] = RB[px][t] || {}; RB[px][t][k] = n; renderChips(px);
-}
-function delReward(px, t, k) { if (RB[px][t]) delete RB[px][t][k]; renderChips(px); }
-function renderChips(px) {
-  const out = [];
-  for (const t of ['properties', 'workers', 'items', 'timed']) for (const [k, n] of Object.entries(RB[px][t] || {})) {
-    const it = ((CAT && CAT[t]) || []).find(i => i.key === k) || { emoji: '', name: k };
-    out.push(`<span class="chip">${it.emoji} ${esc(it.name)} × ${fmt(n)}${t === 'timed' ? ' ساعت' : ''}<button onclick="delReward('${px}','${t}','${k}')">✕</button></span>`);
-  }
-  $('#' + px + '-chips').innerHTML = out.join('');
-}
-function collectRewards(px) {
-  return { coins: num($('#' + px + '-coins').value), bank: num($('#' + px + '-bank').value), levels: num($('#' + px + '-levels').value), xp: num($('#' + px + '-xp').value),
-    vip_days: num($('#' + px + '-vip') ? $('#' + px + '-vip').value : 0),
-    properties: RB[px].properties || {}, workers: RB[px].workers || {}, items: RB[px].items || {}, timed: RB[px].timed || {} };
-}
-function renderUser() {
-  const u = CUR; if (!u || !CAT) return;
-  const tbl = (title, list, owned, kind, cap) => `<div class="card"><h3>${title}</h3><table><thead><tr><th>مورد</th><th>تعداد</th><th>مقدار</th><th></th></tr></thead><tbody>
-    ${list.map(it => adjRow(`${it.emoji} ${esc(it.name)}${it.type === 'defense' ? ' <span class="pill">حداکثر ۱</span>' : ''}`, kind, (owned[it.key] || 0) + (cap ? ' / ' + cap : ''), it.key)).join('')}</tbody></table></div>`;
-  const timed = u.timed || [];
-  const timedRows = (CAT.timed || []).map(it => {
-    const t = timed.find(x => x.key === it.key);
-    const left = t && t.active ? fmt(Math.floor(t.hours_left)) + ' ساعت' : 'غیرفعال';
-    return adjRow(`${it.emoji} ${esc(it.name)}`, 'timed', `${left} <span class="muted">(کل خرید: ${fmt(t ? t.hours_bought : 0)})</span>`, it.key);
+function renderHome() {
+  if (!S.me) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === S.tab));
+  const box = $('#resume-box');
+  if (S.solo && S.games[S.solo.type]) {
+    const g = S.games[S.solo.type];
+    box.innerHTML = `<div class="resume"><span>${g.emoji} یک دست <b>${esc(g.name)}</b> نیمه‌تمام داری</span><button data-resume="${S.solo.type}">ادامه</button></div>`;
+  } else box.innerHTML = '';
+  const items = S.list.filter(g => g.type === S.tab);
+  $('#game-grid').innerHTML = items.map(g => {
+    const gr = GRAD[g.key] || ['#e11d48', '#4c0519'];
+    return `<button class="gcard" data-game="${g.key}" style="--g1:${gr[0]};--g2:${gr[1]}">
+      ${g.type === '2p' ? '<span class="badge2p">آنلاین</span>' : ''}
+      <div class="gicon">${g.emoji}</div><div class="gname">${esc(g.name)}</div><div class="gdesc">${esc(g.desc)}</div>
+      <div class="gmeta"><span>از ${short(g.min_bet)}</span><span>←</span></div></button>`;
   }).join('');
-  $('#user').innerHTML = `<div class="card"><div class="uhead"><div><div class="big">${esc(u.first_name || '—')}</div>
-      <span class="muted">${u.username ? '@' + esc(u.username) + ' · ' : ''}آیدی: ${u.user_id} · کارت: ${esc(u.card || '-')}</span><br>
-      <span class="muted">درآمد روزانه: ${fmt(u.daily_income)} · 🏭 انبار لول ${fmt(u.warehouse_level || 1)} ${u.vip ? `· <span class="pill wait">👑 VIP (${fmt(u.vip_days)} روز)</span>` : ''}${u.in_game ? ' · 🎮 در بازی' : ''}${u.in_queue ? ' · ⏳ در صف' : ''}</span></div>
-      <div class="row">${u.banned ? `<button class="btn green" onclick="toggleBan(false)">✅ رفع بن</button>` : `<button class="btn red" onclick="toggleBan(true)">🚫 بن کردن از ربات</button>`}
-      <button class="btn ghost" onclick="openUser(${u.user_id})">🔄</button></div></div>
-    ${u.banned ? '<div class="warn" style="margin:0 0 12px">🚫 این کاربر بن است.</div>' : ''}
-    <table><thead><tr><th>مورد</th><th>فعلی</th><th>مقدار</th><th></th></tr></thead><tbody>
-      ${adjRow('💰 موجودی', 'coins', fmt(u.balance))}${adjRow('🏦 بانک', 'bank', fmt(u.bank))}${adjRow('⭐ لول', 'levels', fmt(u.level))}${adjRow('✨ XP', 'xp', fmt(u.xp))}</tbody></table>
-    ${u.gifts.length ? `<p class="muted">🎁 کدهای استفاده‌شده: ${u.gifts.map(g => '<code>' + esc(g.code) + '</code>').join(' ')}</p>` : ''}</div>
-    <div class="card"><h3>⚔️ حمله خودکار (ساعت)</h3><table><thead><tr><th>محصول</th><th>وضعیت فعلی</th><th>ساعت (+ اضافه / − کم)</th><th></th></tr></thead><tbody>${timedRows || '<tr><td colspan="4" class="muted">محصولی ثبت نشده</td></tr>'}</tbody></table></div>
-    <div class="grid2">${tbl('🏠 ملک‌ها', CAT.properties, u.properties, 'property', CAT.max_per_key)}${tbl('👷 کارگرها', CAT.workers, u.workers, 'worker', CAT.max_per_key)}</div>
-    ${tbl('💀 اینونتوری بازار سیاه', CAT.items, u.items, 'item', 0)}`;
 }
-/* ── حذف برای عموم و افزودن به فروشگاه ── */
-function giShopBtns(it) {
-  if (GAME_CAT !== 'item') return '';
-  const locked = it.market === false;
-  return `<div style="margin-top:6px;white-space:normal"><button class="btn gold sm" onclick="moveToShop('${it._key}')">${locked ? '🛒 تغییر قیمت فروشگاه' : '🛒 حذف برای عموم و افزودن به فروشگاه'}</button>${locked ? ` <button class="btn ghost sm" onclick="restoreMarket('${it._key}')">↩️ برگشت به بازار سیاه</button>` : ''}</div>`;
+document.addEventListener('click', e => {
+  const tab = e.target.closest('[data-tab]'); if (tab) { S.tab = tab.dataset.tab; haptic(); renderHome(); return; }
+  const gc = e.target.closest('[data-game]');
+  if (gc) { haptic(); const g = S.games[gc.dataset.game]; if (!g) return; g.type === '1p' ? openSolo(g.key) : openSheet(g.key); return; }
+  const rs = e.target.closest('[data-resume]'); if (rs) { openSolo(rs.dataset.resume); return; }
+  const nav = e.target.closest('[data-nav]'); if (nav) { if (!S.busy) show(nav.dataset.nav); return; }
+});
+
+/* ════════════ کنترل شرط ════════════ */
+function chipsFor(g) {
+  const out = [];
+  // بازه‌ی بزرگ (مثل ۱۰ هزار تا ۳۰ میلیون) → پله‌های ده‌برابری؛ بازه‌ی کوچک → پله‌های ریزتر
+  const mults = g.max_bet / g.min_bet >= 100 ? [1, 10, 100, 1000, 10000] : [1, 1.5, 2, 3, 5, 10, 50];
+  mults.forEach(m => { const v = Math.round(g.min_bet * m); if (v <= g.max_bet && out.length < 5 && !out.includes(v)) out.push(v); });
+  if (!out.includes(g.max_bet)) out.push(g.max_bet);
+  return out;
 }
-async function moveToShop(key) {
-  const it = (GAME_ITEMS.item || []).find(x => x._key === key); if (!it) return;
-  const p = prompt('قیمت «' + it.name + '» در فروشگاه چند تومان باشد؟');
-  if (p === null) return;
-  const toman = num(p);
-  if (!toman) { toast('قیمت را به تومان وارد کن', 'err'); return; }
-  const purge = confirm('«' + it.name + '» از بازار سیاه حذف و با قیمت ' + fmt(toman) + ' تومان به فروشگاه اضافه می‌شود.\n\nاز انبار کاربرانی که از قبل این آیتم را دارند هم پاک شود؟\n\nOK = پاک شود     Cancel = دست نخورد');
-  try {
-    const d = await api('gameitems/toshop', { key, price_toman: toman, purge });
-    toast('🛒 «' + it.name + '» فقط از فروشگاه قابل خرید شد' + (purge ? ' — ' + fmt(d.removed || 0) + ' عدد از انبار کاربران پاک شد' : ''), 'ok');
-    loadGameItems();
-  } catch (e) { toast(e.message, 'err'); }
+function betControl(key, id) {
+  const g = S.games[key]; const v = Math.max(g.min_bet, S.bet[key] || g.min_bet);
+  return `<div class="panel"><span class="label">💰 مبلغ شرط</span>
+    <div class="betrow"><button data-bk="${id}" data-op="half">½</button><input id="${id}" inputmode="numeric" autocomplete="off" value="${fmtPlain(v)}"><button data-bk="${id}" data-op="double">2×</button></div>
+    <div class="chips">${chipsFor(g).map(c => `<button class="chip" data-bk="${id}" data-op="set" data-v="${c}">${short(c)}</button>`).join('')}
+    <button class="chip" data-bk="${id}" data-op="max">حداکثر</button></div>
+    <div class="hint">حداقل ${fmt(g.min_bet)} — حداکثر ${fmt(g.max_bet)}</div></div>`;
 }
-async function restoreMarket(key) {
-  if (!confirm('این آیتم دوباره در بازار سیاه قابل خرید شود؟\nمحصولِ فروشگاه دست نمی‌خورد؛ اگر لازم نیست از تب «فروشگاه» حذفش کن.')) return;
-  try { await api('gameitems/save', { category: 'item', key, data: { market: true } }); toast('✅ به بازار سیاه برگشت', 'ok'); loadGameItems(); }
-  catch (e) { toast(e.message, 'err'); }
+function bindBet(key, id) {
+  const input = document.getElementById(id); if (!input) return;
+  const g = S.games[key];
+  const clamp = v => Math.max(g.min_bet, Math.min(g.max_bet, v));
+  input.addEventListener('blur', () => { const v = clamp(parseNum(input.value) || g.min_bet); input.value = fmtPlain(v); S.bet[key] = v; });
+  input.addEventListener('input', () => { S.bet[key] = parseNum(input.value); });
+  input.parentElement.parentElement.addEventListener('click', e => {
+    const b = e.target.closest('[data-bk]'); if (!b || b.dataset.bk !== id) return;
+    let v = parseNum(input.value) || g.min_bet;
+    if (b.dataset.op === 'half') v = Math.floor(v / 2);
+    else if (b.dataset.op === 'double') v = v * 2;
+    else if (b.dataset.op === 'set') v = Number(b.dataset.v);
+    else if (b.dataset.op === 'max') v = Math.min(g.max_bet, (S.me && S.me.balance) || g.min_bet);
+    v = clamp(v); input.value = fmtPlain(v); S.bet[key] = v; haptic();
+  });
 }
-/* ── اتصال مهمات ↔ وسیله‌ی شلیک (با تیک زدن؛ بدون نیاز به نوشتن کلید یا تغییر کد) ── */
-function linkKeys() { return [...document.querySelectorAll('#gi-links [data-link]')].filter(i => i.checked).map(i => i.dataset.link); }
-function syncLaunchesInput() { const el = $('#gi-launches'); if (el && GAME_CAT === 'item' && $('#gi-type').value === 'launcher') el.value = linkKeys().join(', '); }
-function renderLinks() {
-  const box = $('#gi-links'); if (!box) return;
-  const t = $('#gi-type').value, key = $('#gi-key').value;
-  if (GAME_CAT !== 'item' || (t !== 'projectile' && t !== 'launcher')) { box.innerHTML = ''; return; }
-  const all = GAME_ITEMS.item || [], cur = all.find(x => x._key === key) || {};
-  const proj = t === 'projectile';
-  const list = all.filter(x => x.type === (proj ? 'launcher' : 'projectile'));
-  const isOn = x => proj ? (!!key && (x.launches || []).includes(key)) : (cur.launches || []).includes(x._key);
-  box.innerHTML = `<div class="muted" style="margin:12px 0 6px">${proj ? '🚀 این مهمات با کدام وسیله‌ها شلیک شود؟ (حداقل یکی را تیک بزن)' : '💥 این وسیله کدام مهمات را شلیک می‌کند؟'}</div><div class="tgrid">`
-    + (list.map(x => `<label class="titem"><span>${esc(x.emoji || '')} ${esc(x.name)}</span><input type="checkbox" data-link="${x._key}" ${isOn(x) ? 'checked' : ''} onchange="syncLaunchesInput()"></label>`).join('') || '<span class="muted">هنوز موردی ثبت نشده</span>')
-    + '</div>';
-  syncLaunchesInput();
+function readBet(key, id) {
+  const g = S.games[key], el = document.getElementById(id);
+  const v = parseNum(el ? el.value : S.bet[key]);
+  if (!v || v < g.min_bet) { toast('حداقل شرط ' + fmt(g.min_bet) + ' است', 'err'); return 0; }
+  if (v > g.max_bet) { toast('حداکثر شرط ' + fmt(g.max_bet) + ' است', 'err'); return 0; }
+  if (S.me && v > S.me.balance) { toast('موجودی کافی نیست', 'err'); return 0; }
+  S.bet[key] = v; return v;
 }
 
-/* ── دیتابیس: دانلود و وارد کردن ── */
-async function loadDbInfo() {
-  try {
-    const d = await api('db/info');
-    $('#db-tables').innerHTML = d.tables.map(t => `<tr><td><code>${esc(t.name)}</code></td><td>${fmt(t.rows)}</td></tr>`).join('') || '<tr><td colspan="2" class="muted">جدولی پیدا نشد</td></tr>';
-  } catch (e) { if (e.message !== 'auth') toast(e.message, 'err'); }
+/* ════════════ تک‌نفره ════════════ */
+function openSolo(key, session) {
+  const g = S.games[key]; if (!g) return;
+  S.soloKey = key; S.busy = false;
+  if (session !== undefined) S.solo = session;
+  $('#solo-title').textContent = g.emoji + ' ' + g.name;
+  show('solo');
+  ({ wheel: renderWheel, crash: renderCrash, coin: renderCoin, mines: renderMines, hilo: renderHilo,
+     card: renderCardGame, roulette: renderRoulette, penalty: renderPenalty }[key] || (() => {}))();
 }
-async function exportDb() {
-  toast('⏳ در حال ساخت فایل پشتیبان…');
-  try {
-    const r = await fetch('/admin/db/export', { credentials: 'same-origin' });
-    if (r.status === 401) { showLogin(true); return; }
-    if (!r.ok) { const d = await r.json().catch(() => null); toast((d && d.error) || 'ساخت پشتیبان ناموفق بود', 'err'); return; }
-    const blob = await r.blob();
-    const m = (r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = m ? m[1] : 'zarbot-backup.sql';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    toast('✅ فایل پشتیبان دانلود شد', 'ok');
-  } catch (e) { toast('خطا در ارتباط با سرور', 'err'); }
+function soloResult(win, bet) {
+  const profit = win - bet;
+  if (win > bet) { haptic('ok'); if (win >= bet * 3) confetti(); return `<div class="result-pill win">🎉 بردی! +${fmt(win)}</div>`; }
+  if (win > 0) return `<div class="result-pill lose">برگشت ${fmt(win)} (${fmt(profit)})</div>`;
+  haptic('err'); return `<div class="result-pill lose">💀 باختی −${fmt(bet)}</div>`;
 }
-async function importDb() {
-  const f = $('#db-file').files[0];
-  if (!f) { toast('اول فایل پشتیبان را انتخاب کن', 'err'); return; }
-  if (!confirm('فایل «' + f.name + '» وارد شود؟\n\n⚠️ همه‌ی اطلاعات فعلی دیتابیس با محتوای این فایل جایگزین می‌شود.')) return;
-  if (!confirm('مطمئنی؟ اطلاعات فعلی پاک می‌شود و فقط با پشتیبانی که خودت دانلود کرده‌ای قابل برگشت است.')) return;
-  const st = $('#db-status');
-  st.textContent = '⏳ در حال وارد کردن… این صفحه را نبند.';
-  try {
-    const r = await fetch('/admin/db/import', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream' }, body: f });
-    if (r.status === 401) { showLogin(true); return; }
-    const d = await r.json().catch(() => null);
-    if (!d || !d.ok) { st.textContent = '❌ ' + ((d && d.error) || 'وارد کردن ناموفق بود'); toast('وارد کردن ناموفق بود', 'err'); return; }
-    st.textContent = '✅ دیتابیس وارد شد — ' + fmt(d.statements) + ' دستور اجرا شد.';
-    toast('✅ دیتابیس وارد شد', 'ok');
-    $('#db-file').value = ''; loadDbInfo(); loadStats();
-  } catch (e) { st.textContent = '❌ خطا در ارتباط با سرور'; toast('خطا در ارتباط با سرور', 'err'); }
+
+/* ── چرخ شانس ── */
+let wheelRot = 0;
+const WCOL = m => m >= 5 ? ['#f5c451', '#2a1800'] : m >= 2 ? ['#ea580c', '#fff'] : m >= 1.5 ? ['#e11d48', '#fff'] : m > 0 ? ['#475569', '#fff'] : ['#16161f', '#6b6b80'];
+function wheelSvg() {
+  const n = S.wheel.length, seg = 360 / n, R = 100, cx = 100, cy = 100;
+  const pt = (a, r) => [cx + r * Math.sin(a * Math.PI / 180), cy - r * Math.cos(a * Math.PI / 180)];
+  let s = `<svg viewBox="0 0 200 200" id="wheel-svg" style="transform:rotate(${wheelRot}deg)"><circle cx="100" cy="100" r="100" fill="#3b2410"/>`;
+  S.wheel.forEach((m, i) => {
+    const a0 = i * seg, a1 = a0 + seg, [x0, y0] = pt(a0, R - 4), [x1, y1] = pt(a1, R - 4), [tx, ty] = pt(a0 + seg / 2, 68), c = WCOL(m);
+    s += `<path d="M100,100 L${x0},${y0} A${R - 4},${R - 4} 0 0,1 ${x1},${y1} Z" fill="${c[0]}" stroke="#0b0b12" stroke-width="1.2"/>`;
+    s += `<text x="${tx}" y="${ty}" fill="${c[1]}" font-size="12" font-weight="900" text-anchor="middle" dominant-baseline="middle" transform="rotate(${a0 + seg / 2},${tx},${ty})" font-family="Vazirmatn,sans-serif">${m ? '×' + m : '✕'}</text>`;
+  });
+  for (let i = 0; i < n; i++) { const [x, y] = pt(i * seg, 97); s += `<circle cx="${x}" cy="${y}" r="2.2" fill="#fde68a"/>`; }
+  return s + '</svg>';
 }
-loadStats();
+function renderWheel() {
+  $('#solo-body').innerHTML = `<div class="stage"><div class="wheel-wrap"><div class="wheel-pointer"></div>${wheelSvg()}<div class="wheel-hub">زر</div></div><div id="w-res"></div></div>
+    ${betControl('wheel', 'bet-solo')}<button class="btn btn-gold" id="w-spin">🎡 بچرخون!</button>`;
+  bindBet('wheel', 'bet-solo');
+  $('#w-spin').onclick = spinWheel;
+}
+async function spinWheel() {
+  if (S.busy) return; const bet = readBet('wheel', 'bet-solo'); if (!bet) return;
+  S.busy = true; $('#w-spin').disabled = true; $('#w-res').innerHTML = ''; haptic('medium');
+  try {
+    const d = await api('solo/wheel', { bet }, { deferBalance: true });
+    const n = S.wheel.length, seg = 360 / n, center = d.index * seg + seg / 2;
+    const base = wheelRot - (((wheelRot % 360) + 360) % 360);
+    wheelRot = base + 360 * 6 + (360 - center);
+    $('#wheel-svg').style.transform = `rotate(${wheelRot}deg)`;
+    await sleep(4300);
+    setBalance(d.balance);
+    $('#w-res').innerHTML = soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; const b = $('#w-spin'); if (b) b.disabled = false;
+}
+
+/* ── موشک ── */
+function renderCrash() {
+  const t = S.bet.crashTarget || 2;
+  $('#solo-body').innerHTML = `<div class="stage" style="min-height:260px"><div class="crash-sky"></div>
+      <div class="rocket" id="c-rocket">🚀</div><div class="crash-num" id="c-num">1.00×</div><div class="target-tag" id="c-tag">هدف: ×${t.toFixed(2)}</div><div id="c-res"></div></div>
+    <div class="panel"><span class="label">🎯 ضریب هدف (۱٫۰۱ تا ۱۰۰)</span>
+      <div class="betrow"><button id="c-minus">−</button><input id="c-target" inputmode="decimal" value="${t.toFixed(2)}"><button id="c-plus">+</button></div>
+      <div class="chips">${[1.5, 2, 3, 5, 10, 25].map(v => `<button class="chip" data-ct="${v}">×${v}</button>`).join('')}</div>
+      <div class="hint">احتمال برد ≈ <b id="c-prob"></b> — جایزه = شرط × ضریب هدف</div></div>
+    ${betControl('crash', 'bet-solo')}<button class="btn btn-gold" id="c-go">🚀 پرتاب!</button>`;
+  bindBet('crash', 'bet-solo');
+  const inp = $('#c-target');
+  const upd = v => { v = Math.max(1.01, Math.min(100, Math.round(v * 100) / 100)); inp.value = v.toFixed(2); S.bet.crashTarget = v; $('#c-tag').textContent = 'هدف: ×' + v.toFixed(2); $('#c-prob').textContent = (96 / v).toLocaleString('fa-IR', { maximumFractionDigits: 1 }) + '٪'; };
+  upd(t);
+  inp.addEventListener('blur', () => upd(parseFloat(toEn(inp.value).replace('٫', '.')) || 2));
+  $('#c-minus').onclick = () => upd((parseFloat(inp.value) || 2) - (parseFloat(inp.value) > 3 ? 0.5 : 0.1));
+  $('#c-plus').onclick = () => upd((parseFloat(inp.value) || 2) + (parseFloat(inp.value) >= 3 ? 0.5 : 0.1));
+  document.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { upd(Number(b.dataset.ct)); haptic(); });
+  $('#c-go').onclick = playCrash;
+}
+async function playCrash() {
+  if (S.busy) return; const bet = readBet('crash', 'bet-solo'); if (!bet) return;
+  const target = S.bet.crashTarget || 2;
+  S.busy = true; $('#c-go').disabled = true; $('#c-res').innerHTML = '';
+  const num = $('#c-num'), rk = $('#c-rocket'); num.className = 'crash-num'; rk.textContent = '🚀'; rk.style.transform = '';
+  try {
+    const d = await api('solo/crash', { bet, target }, { deferBalance: true });
+    rk.classList.add('fly'); haptic('medium');
+    const T = Math.min(4200, 1100 + Math.log(Math.max(1, d.crash)) * 900), t0 = performance.now();
+    await new Promise(res => {
+      const f = now => {
+        const k = Math.min(1, (now - t0) / T), m = Math.pow(d.crash, k);
+        num.textContent = m.toFixed(2) + '×';
+        if (m >= target) num.classList.add('passed');
+        rk.style.transform = `translateY(${-k * 40}px) rotate(${-k * 12}deg)`;
+        k < 1 ? requestAnimationFrame(f) : res();
+      };
+      requestAnimationFrame(f);
+    });
+    rk.classList.remove('fly'); rk.textContent = '💥'; num.textContent = d.crash.toFixed(2) + '×';
+    if (!d.won) num.classList.add('dead');
+    setBalance(d.balance);
+    $('#c-res').innerHTML = soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; const b = $('#c-go'); if (b) b.disabled = false;
+}
+
+/* ── شیر یا خط ── */
+let coinRot = 0;
+function renderCoin() {
+  $('#solo-body').innerHTML = `<div class="stage"><div class="coin-scene"><div class="coin3d" id="coin" style="transform:rotateY(${coinRot}deg)">
+      <div class="face">🦁</div><div class="face back">✍️</div></div></div><div id="co-res"></div></div>
+    ${betControl('coin', 'bet-solo')}
+    <div class="row2"><button class="btn btn-gold" data-side="heads">🦁 شیر</button><button class="btn btn-red" data-side="tails">✍️ خط</button></div>
+    <div class="hint" style="text-align:center;margin-top:10px">برد = ۱٫۹ برابر شرط</div>`;
+  bindBet('coin', 'bet-solo');
+  document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => flipCoin(b.dataset.side));
+}
+async function flipCoin(side) {
+  if (S.busy) return; const bet = readBet('coin', 'bet-solo'); if (!bet) return;
+  S.busy = true; document.querySelectorAll('[data-side]').forEach(b => b.disabled = true); $('#co-res').innerHTML = ''; haptic('medium');
+  try {
+    const d = await api('solo/coin', { bet, side }, { deferBalance: true });
+    const base = coinRot - (((coinRot % 360) + 360) % 360);
+    coinRot = base + 360 * 5 + (d.result === 'tails' ? 180 : 0);
+    $('#coin').style.transform = `rotateY(${coinRot}deg)`;
+    await sleep(2300);
+    setBalance(d.balance);
+    $('#co-res').innerHTML = `<div class="hint" style="font-size:14px">نتیجه: <b>${d.result === 'heads' ? '🦁 شیر' : '✍️ خط'}</b></div>` + soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; document.querySelectorAll('[data-side]').forEach(b => b.disabled = false);
+}
+
+/* ── مین‌یاب ── */
+function renderMines(lastResult) {
+  const s = S.solo && S.solo.type === 'mines' ? S.solo : null;
+  const active = s && !s.finished;
+  const mines = new Set((s && s.mines) || []), rev = new Set((s && s.revealed) || []);
+  let cells = '';
+  for (let i = 0; i < 25; i++) {
+    let cls = '', txt = '';
+    if (rev.has(i)) { cls = 'gem'; txt = '💎'; }
+    else if (s && s.boom === i) { cls = 'boom'; txt = '💥'; }
+    else if (mines.has(i)) { cls = 'mine'; txt = '💣'; }
+    else if (s && s.finished) { cls = 'dim'; txt = '💎'; }
+    cells += `<button class="mcell ${cls}" data-cell="${i}" ${active && !rev.has(i) ? '' : 'disabled'}>${txt}</button>`;
+  }
+  const cnt = S.bet.minesCount || 3;
+  let html = `<div class="stage"><div class="mgrid">${cells}</div>`;
+  if (s) html += `<div class="stats"><div class="stat"><small>ضریب فعلی</small><b>×${Number(s.mult).toFixed(2)}</b></div><div class="stat"><small>بعدی</small><b>${s.next_mult ? '×' + Number(s.next_mult).toFixed(2) : '—'}</b></div><div class="stat"><small>برداشت</small><b>${short(s.potential || 0)}</b></div></div>`;
+  html += `<div id="m-res">${lastResult || ''}</div></div>`;
+  if (active) {
+    html += `<button class="btn btn-green" id="m-cash" ${s.revealed.length ? '' : 'disabled'}>💰 برداشت ${fmt(s.potential || 0)}</button>`;
+  } else {
+    html += `<div class="panel"><span class="label">💣 تعداد مین</span><div class="chips">${[1, 3, 5, 10, 15, 20].map(v => `<button class="chip ${v === cnt ? 'on' : ''}" data-mc="${v}">${fmt(v)}</button>`).join('')}</div></div>
+      ${betControl('mines', 'bet-solo')}<button class="btn btn-gold" id="m-start">💎 شروع بازی</button>`;
+  }
+  $('#solo-body').innerHTML = html;
+  if (active) {
+    $('#m-cash').onclick = minesCashout;
+    $('#solo-body .mgrid').onclick = e => { const c = e.target.closest('[data-cell]'); if (c && !c.disabled) minesReveal(Number(c.dataset.cell)); };
+  } else {
+    bindBet('mines', 'bet-solo');
+    document.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { S.bet.minesCount = Number(b.dataset.mc); document.querySelectorAll('[data-mc]').forEach(x => x.classList.toggle('on', x === b)); haptic(); });
+    $('#m-start').onclick = minesStart;
+  }
+}
+async function soloStart(path, body, key) {
+  try { const d = await api(path, body); S.solo = d.session; return true; }
+  catch (e) {
+    if (e.data && e.data.code === 'active_session' && e.data.session) { S.solo = e.data.session; toast('اول بازی نیمه‌تمامت را تمام کن', 'err'); openSolo(e.data.session.type); return false; }
+    errToast(e); return false;
+  }
+}
+async function minesStart() {
+  if (S.busy) return; const bet = readBet('mines', 'bet-solo'); if (!bet) return;
+  S.busy = true; haptic('medium');
+  if (await soloStart('solo/mines/start', { bet, mines: S.bet.minesCount || 3 }, 'mines')) renderMines();
+  S.busy = false;
+}
+async function minesReveal(idx) {
+  if (S.busy) return; S.busy = true;
+  try {
+    const d = await api('solo/mines/reveal', { idx });
+    S.solo = d.session;
+    if (d.result === 'lose') { renderMines(soloResult(0, d.session.bet)); S.solo = null; }
+    else if (d.result === 'win') { renderMines(soloResult(d.win, d.session.bet)); S.solo = null; }
+    else { haptic(); renderMines(); }
+  } catch (e) { errToast(e); if (e.data && e.data.code === 'no_session') { S.solo = null; renderMines(); } }
+  S.busy = false;
+}
+async function minesCashout() {
+  if (S.busy) return; S.busy = true;
+  try { const d = await api('solo/mines/cashout', {}); S.solo = d.session; renderMines(soloResult(d.win, d.session.bet)); S.solo = null; }
+  catch (e) { errToast(e); }
+  S.busy = false;
+}
+
+/* ── بالا پایین ── */
+function renderHilo(lastResult, lostCard) {
+  const s = S.solo && S.solo.type === 'hilo' ? S.solo : null;
+  const active = s && !s.finished;
+  let html = `<div class="stage">`;
+  if (s) {
+    html += `<div style="display:flex;gap:6px;justify-content:center;margin-bottom:12px;flex-wrap:wrap">${(s.history || []).slice(0, -1).map(c => cardHtml(c, 'sm')).join('')}</div>`;
+    html += cardHtml(s.card, 'lg deal');
+    html += `<div class="stats"><div class="stat"><small>ضریب</small><b>×${Number(s.mult).toFixed(2)}</b></div><div class="stat"><small>حدس درست</small><b>${fmt(s.steps)}</b></div><div class="stat"><small>برداشت</small><b>${short(s.potential || 0)}</b></div></div>`;
+  } else {
+    html += `<div style="display:flex;gap:10px">${cardHtml(null, 'lg')}${cardHtml({ r: 14, s: 'H' }, 'lg')}</div><p class="hint" style="text-align:center">آس بالاترین کارت است. کارت مساوی = باخت</p>`;
+  }
+  html += `<div id="h-res">${lastResult || ''}</div></div>`;
+  if (active) {
+    html += `<div class="row2"><button class="btn btn-green" data-hl="hi" ${s.hi_mult ? '' : 'disabled'}>⬆️ بالاتر ${s.hi_mult ? '×' + s.hi_mult : ''}</button>
+      <button class="btn btn-red" data-hl="lo" ${s.lo_mult ? '' : 'disabled'}>⬇️ پایین‌تر ${s.lo_mult ? '×' + s.lo_mult : ''}</button></div>
+      <button class="btn btn-gold" id="h-cash" style="margin-top:10px" ${s.steps ? '' : 'disabled'}>💰 برداشت ${fmt(s.potential || 0)}</button>`;
+  } else {
+    html += betControl('hilo', 'bet-solo') + `<button class="btn btn-gold" id="h-start">🎴 شروع</button>`;
+  }
+  $('#solo-body').innerHTML = html;
+  if (active) {
+    document.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => hiloGuess(b.dataset.hl));
+    $('#h-cash').onclick = hiloCashout;
+  } else {
+    bindBet('hilo', 'bet-solo'); $('#h-start').onclick = hiloStart;
+  }
+}
+async function hiloStart() {
+  if (S.busy) return; const bet = readBet('hilo', 'bet-solo'); if (!bet) return;
+  S.busy = true; haptic('medium');
+  if (await soloStart('solo/hilo/start', { bet }, 'hilo')) renderHilo();
+  S.busy = false;
+}
+async function hiloGuess(dir) {
+  if (S.busy) return; S.busy = true; haptic();
+  try {
+    const d = await api('solo/hilo/guess', { dir });
+    S.solo = d.session;
+    if (d.result === 'lose') { renderHilo(soloResult(0, d.session.bet)); S.solo = null; }
+    else renderHilo();
+  } catch (e) { errToast(e); if (e.data && e.data.code === 'no_session') { S.solo = null; renderHilo(); } }
+  S.busy = false;
+}
+async function hiloCashout() {
+  if (S.busy) return; S.busy = true;
+  try { const d = await api('solo/hilo/cashout', {}); S.solo = d.session; renderHilo(soloResult(d.win, d.session.bet)); S.solo = null; }
+  catch (e) { errToast(e); }
+  S.busy = false;
+}
+
+/* ── کارت شانس ── */
+function renderCardGame() {
+  $('#solo-body').innerHTML = `<div class="stage"><div id="cg-card">${cardHtml(null, 'lg')}</div><div id="cg-res"></div></div>
+    ${betControl('card', 'bet-solo')}
+    <div class="row2"><button class="btn btn-red" data-cp="red">🔴 قرمز ×۱٫۹</button><button class="btn btn-ghost" data-cp="black" style="background:#111">⚫ مشکی ×۱٫۹</button></div>
+    <div class="suitbtns">${['S', 'H', 'D', 'C'].map(x => `<button data-cp="${x}" class="${x === 'H' || x === 'D' ? 'red' : ''}">${SUIT[x]}<div style="font-size:11px;font-weight:800">×۳٫۸</div></button>`).join('')}</div>`;
+  bindBet('card', 'bet-solo');
+  document.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => playCardGame(b.dataset.cp));
+}
+async function playCardGame(pick) {
+  if (S.busy) return; const bet = readBet('card', 'bet-solo'); if (!bet) return;
+  S.busy = true; document.querySelectorAll('[data-cp]').forEach(b => b.disabled = true); $('#cg-res').innerHTML = ''; haptic('medium');
+  $('#cg-card').innerHTML = cardHtml(null, 'lg deal');
+  try {
+    const d = await api('solo/card', { bet, pick }, { deferBalance: true });
+    await sleep(700);
+    $('#cg-card').innerHTML = cardHtml(d.card, 'lg deal');
+    setBalance(d.balance); $('#cg-res').innerHTML = soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; document.querySelectorAll('[data-cp]').forEach(b => b.disabled = false);
+}
+
+/* ── رولت ── */
+const RL_RED = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
+const rlColor = n => n === 0 ? 'green' : RL_RED.has(n) ? 'red' : 'black';
+const RL_TYPES = [['red', '🔴 قرمز', 2], ['black', '⚫ مشکی', 2], ['even', 'زوج', 2], ['odd', 'فرد', 2], ['low', '۱–۱۸', 2], ['high', '۱۹–۳۶', 2],
+  ['dozen1', '۱–۱۲', 3], ['dozen2', '۱۳–۲۴', 3], ['dozen3', '۲۵–۳۶', 3], ['number', '🎯 عدد', 36]];
+function renderRoulette() {
+  S.rlType = S.rlType || 'red'; S.rlHist = S.rlHist || [];
+  $('#solo-body').innerHTML = `<div class="stage"><div class="rl-ball green" id="rl-ball">?</div>
+      <div class="rl-hist">${S.rlHist.map(n => `<span class="${rlColor(n)}">${n}</span>`).join('')}</div><div id="rl-res"></div></div>
+    <div class="panel"><span class="label">🎯 نوع شرط</span><div class="chips">${RL_TYPES.map(([k, l, m]) => `<button class="chip ${S.rlType === k ? 'on' : ''}" data-rl="${k}">${l} <small>×${m}</small></button>`).join('')}</div>
+      <div id="rl-numbox" class="${S.rlType === 'number' ? '' : 'hidden'}" style="margin-top:10px"><div class="betrow"><input id="rl-num" inputmode="numeric" value="${S.rlNum != null ? S.rlNum : 7}" placeholder="۰ تا ۳۶"></div></div></div>
+    ${betControl('roulette', 'bet-solo')}<button class="btn btn-gold" id="rl-go">🎯 بچرخون!</button>`;
+  bindBet('roulette', 'bet-solo');
+  document.querySelectorAll('[data-rl]').forEach(b => b.onclick = () => { S.rlType = b.dataset.rl; document.querySelectorAll('[data-rl]').forEach(x => x.classList.toggle('on', x === b)); $('#rl-numbox').classList.toggle('hidden', S.rlType !== 'number'); haptic(); });
+  $('#rl-go').onclick = spinRoulette;
+}
+async function spinRoulette() {
+  if (S.busy) return; const bet = readBet('roulette', 'bet-solo'); if (!bet) return;
+  const body = { bet, type: S.rlType };
+  if (S.rlType === 'number') { const n = parseNum($('#rl-num').value); if (n < 0 || n > 36 || $('#rl-num').value.trim() === '') { toast('عدد بین ۰ تا ۳۶', 'err'); return; } body.number = n; S.rlNum = n; }
+  S.busy = true; $('#rl-go').disabled = true; $('#rl-res').innerHTML = ''; haptic('medium');
+  try {
+    const d = await api('solo/roulette', body, { deferBalance: true });
+    const ball = $('#rl-ball'), t0 = performance.now();
+    while (performance.now() - t0 < 1900) { const n = Math.floor(Math.random() * 37); ball.className = 'rl-ball ' + rlColor(n); ball.textContent = n; await sleep(70 + (performance.now() - t0) / 25); }
+    ball.className = 'rl-ball ' + d.color; ball.textContent = d.number;
+    S.rlHist = [d.number].concat(S.rlHist).slice(0, 12);
+    $('#solo-body .rl-hist').innerHTML = S.rlHist.map(n => `<span class="${rlColor(n)}">${n}</span>`).join('');
+    setBalance(d.balance); $('#rl-res').innerHTML = soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; const b = $('#rl-go'); if (b) b.disabled = false;
+}
+
+/* ── پنالتی ── */
+const PEN_X = { left: '17%', center: '50%', right: '83%' };
+function renderPenalty() {
+  $('#solo-body').innerHTML = `<div class="stage" style="padding:10px"><div class="pitch"><div class="goal"><div class="zone">چپ</div><div class="zone">وسط</div><div class="zone">راست</div>
+      <div class="keeper" id="pen-keeper">🧤</div></div><div class="pball" id="pen-ball">⚽</div></div><div id="pen-res"></div></div>
+    ${betControl('penalty', 'bet-solo')}
+    <div class="row3" style="direction:ltr"><button class="btn btn-gold" data-pen="left">⬅️ چپ</button><button class="btn btn-gold" data-pen="center">⬆️ وسط</button><button class="btn btn-gold" data-pen="right">➡️ راست</button></div>
+    <p class="hint" style="text-align:center">گل = ×۱٫۴۵ شرط — دروازه‌بان تصادفی شیرجه می‌زند</p>`;
+  bindBet('penalty', 'bet-solo');
+  document.querySelectorAll('[data-pen]').forEach(b => b.onclick = () => shootPenalty(b.dataset.pen));
+}
+async function shootPenalty(dir) {
+  if (S.busy) return; const bet = readBet('penalty', 'bet-solo'); if (!bet) return;
+  S.busy = true; document.querySelectorAll('[data-pen]').forEach(b => b.disabled = true); $('#pen-res').innerHTML = '';
+  const ball = $('#pen-ball'), kp = $('#pen-keeper');
+  ball.style.left = '50%'; ball.style.bottom = '14px'; ball.style.fontSize = '30px'; kp.style.left = '50%';
+  try {
+    const d = await api('solo/penalty', { bet, dir }, { deferBalance: true });
+    haptic('heavy'); await sleep(60);
+    kp.style.left = PEN_X[d.keeper]; ball.style.left = PEN_X[d.dir]; ball.style.bottom = '150px'; ball.style.fontSize = '22px';
+    await sleep(700);
+    setBalance(d.balance);
+    $('#pen-res').innerHTML = (d.goal ? '<div class="hint" style="font-size:18px;font-weight:900;color:#34d399">⚽ گـــل!</div>' : '<div class="hint" style="font-size:18px;font-weight:900;color:#fb7185">🧤 مهار شد!</div>') + soloResult(d.win, bet);
+  } catch (e) { errToast(e); }
+  S.busy = false; document.querySelectorAll('[data-pen]').forEach(b => b.disabled = false);
+}
+
+/* ════════════ شیت شرط دونفره ════════════ */
+function openSheet(key) {
+  const g = S.games[key]; if (!g) return;
+  const gr = GRAD[key] || ['#e11d48', '#4c0519'];
+  $('#sheet').innerHTML = `<div class="grip"></div><div class="sheet-head"><div class="gicon" style="--g1:${gr[0]};--g2:${gr[1]}">${g.emoji}</div>
+    <div><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p></div></div>
+    ${betControl(key, 'bet-sheet')}
+    <p class="hint" style="margin:-4px 0 12px">⚖️ با حریفی که همین مبلغ را انتخاب کرده بازی می‌کنی. کارمزد برنده ${fmt(Math.round((S.me && S.me.commission || 0.05) * 100))}٪ — مساوی = برگشت کامل پول.</p>
+    <button class="btn btn-red" id="sh-go">⚔️ یافتن حریف</button>`;
+  bindBet(key, 'bet-sheet');
+  $('#sh-go').onclick = () => joinMatch(key);
+  $('#sheet').classList.add('show'); openBackdrop(closeSheet);
+  if (tg && tg.BackButton) try { tg.BackButton.show(); } catch (e) {}
+}
+function closeSheet() {
+  $('#sheet').classList.remove('show'); if (!$('#modal').classList.contains('show')) closeBackdrop();
+  if (tg && tg.BackButton && S.screen === 'home') try { tg.BackButton.hide(); } catch (e) {}
+}
+async function joinMatch(key) {
+  const bet = readBet(key, 'bet-sheet'); if (!bet) return;
+  const btn = $('#sh-go'); btn.disabled = true; haptic('medium');
+  try {
+    const d = await api('match/join', { game: key, bet });
+    closeSheet();
+    if (d.status === 'matched') openGame(d.game_id); else openQueue(d.queue);
+  } catch (e) {
+    if (e.data && e.data.code === 'in_game') { closeSheet(); openGame(e.data.game_id); }
+    else if (e.data && e.data.code === 'in_queue') { closeSheet(); openQueue(e.data.queue); }
+    else errToast(e);
+  }
+  if (btn) btn.disabled = false;
+}
+
+/* ════════════ صف ════════════ */
+function openQueue(q) {
+  if (!q) return;
+  S.queue = q; S.queueEnd = Date.now() + (q.remaining || 60) * 1000;
+  $('#q-title').textContent = (q.emoji || '') + ' ' + (q.title || '');
+  $('#q-desc').innerHTML = `شرط: <b style="color:var(--gold)">${fmt(q.bet)}</b> زرکوین<br>در حال جستجوی حریف با همین مبلغ...`;
+  show('queue');
+  const tick = () => { const left = Math.max(0, Math.ceil((S.queueEnd - Date.now()) / 1000)); $('#q-count').textContent = fmt(left); };
+  tick(); S.timers.qtick = setInterval(tick, 500);
+  let inflight = false;
+  S.timers.qpoll = setInterval(async () => {
+    if (inflight) return; inflight = true;
+    try {
+      const d = await api('match/status');
+      if (d.status === 'matched') { haptic('ok'); toast('🎯 حریف پیدا شد!', 'ok'); openGame(d.game_id); }
+      else if (d.status === 'timeout') { toast('⌛ حریفی پیدا نشد — ' + fmt(d.refunded) + ' برگشت داده شد'); show('home'); }
+      else if (d.status === 'idle') show('home');
+      else if (d.queue) S.queueEnd = Date.now() + d.queue.remaining * 1000;
+    } catch (e) { if (!e.network) errToast(e); }
+    inflight = false;
+  }, 1500);
+}
+async function cancelQueue() {
+  const b = $('#q-cancel'); b.disabled = true;
+  try {
+    const d = await api('match/cancel');
+    if (d.status === 'matched') openGame(d.game_id);
+    else { if (d.refunded) toast('↩️ ' + fmt(d.refunded) + ' برگشت داده شد', 'ok'); show('home'); }
+  } catch (e) { errToast(e); }
+  b.disabled = false;
+}
+$('#q-cancel').onclick = cancelQueue;
+$('#q-back').onclick = cancelQueue;
+
+/* ════════════ بازی دونفره ════════════ */
+function openGame(gid) {
+  S.gameId = gid; S.game = null; S.lastGameKey = ''; S.resultShown = null;
+  $('#g-board').innerHTML = '<div class="stage"><div class="splash-in">⏳</div></div>'; $('#g-actions').innerHTML = '';
+  show('game');
+  pollGame();
+  let inflight = false;
+  S.timers.gpoll = setInterval(async () => { if (inflight || S.acting) return; inflight = true; await pollGame(); inflight = false; }, 1200);
+  S.timers.gtick = setInterval(tickTimer, 250);
+}
+async function pollGame() {
+  try {
+    const d = await api('game/state', { game_id: S.gameId });
+    if (!d.game) { stopTimer('gpoll'); toast('بازی پیدا نشد یا تمام شده'); show('home'); return; }
+    renderGame(d.game);
+  } catch (e) { if (!e.network) errToast(e); }
+}
+function tickTimer() {
+  const g = S.game; if (!g) return;
+  const bar = $('#g-timer-bar'), wrap = $('#g-timer');
+  if (g.finished) { bar.style.width = '0%'; return; }
+  const left = Math.max(0, S.deadlineAt - Date.now()), pct = Math.min(100, left / ((g.turn_timeout || S.turnTimeout) * 1000) * 100);
+  bar.style.width = pct + '%'; wrap.classList.toggle('low', left < 10000);
+  const t = $('#g-status .t'); if (t) t.textContent = '(' + fmt(Math.ceil(left / 1000)) + ' ث)';
+}
+function statusText(g) {
+  if (g.finished) return esc(g.reason);
+  const s = g.state || {};
+  if (g.game_key === 'rps') return s.my_pick ? (s.opp_picked ? '...' : '⏳ منتظر انتخاب حریف') : '🟢 انتخاب کن! (دست ' + fmt(s.round) + ')';
+  if (g.game_key === 'quiz') return s.my_answer != null ? '⏳ منتظر جواب حریف' : '🟢 جواب بده!';
+  if (g.game_key === 'blackjack') return s.my_done ? '⏳ منتظر حریف' : '🟢 کارت بگیر یا بایست';
+  if (g.game_key === 'hokm' && s.phase === 'trump') return s.i_am_hakem ? '👑 تو حاکمی — حکم را انتخاب کن' : '⏳ حریف حاکم است و حکم را انتخاب می‌کند';
+  return g.your_turn ? '🟢 نوبت توئه' : '⏳ نوبت حریف';
+}
+function renderGame(g) {
+  S.game = g;
+  S.deadlineAt = Date.now() + (g.deadline_in || 0) * 1000;
+  const key = JSON.stringify(Object.assign({}, g, { deadline_in: 0 }));
+  if (key === S.lastGameKey) return;
+  const prev = S.game && S.lastGameKey ? JSON.parse(S.lastGameKey) : null;
+  S.lastGameKey = key;
+  $('#g-title').textContent = g.emoji + ' ' + g.title;
+  $('#g-pot').textContent = fmt(g.pot);
+  $('#g-me-name').textContent = g.me.name; $('#g-me-av').textContent = initial(g.me.name);
+  $('#g-opp-name').textContent = g.opp.name; $('#g-opp-av').textContent = initial(g.opp.name);
+  $('#g-me').classList.toggle('turn', !g.finished && g.your_turn);
+  $('#g-opp').classList.toggle('turn', !g.finished && g.opp_turn);
+  $('#g-status').innerHTML = statusText(g) + (g.finished ? '' : '<span class="t"></span>');
+  $('#g-leave').classList.toggle('hidden', g.finished);
+  if (prev && !prev.your_turn && g.your_turn && !g.finished) haptic('medium');
+  (RENDER[g.game_key] || (() => {}))(g);
+  tickTimer();
+  if (g.finished && S.resultShown !== g.game_id) { S.resultShown = g.game_id; stopTimer('gpoll'); setTimeout(() => showResult(g), 900); }
+}
+function showResult(g) {
+  if (S.screen !== 'game') return;
+  const r = g.result;
+  const em = r === 'win' ? '🏆' : r === 'lose' ? '💀' : '🤝';
+  const title = r === 'win' ? 'بردی!' : r === 'lose' ? 'باختی' : 'مساوی';
+  const amt = r === 'win' ? `<div class="modal-amt" style="color:#34d399">+${fmt(g.payout)}</div>` : r === 'lose' ? `<div class="modal-amt" style="color:#fb7185">−${fmt(g.bet)}</div>` : `<div class="modal-amt" style="color:var(--muted)">↩️ ${fmt(g.bet)}</div>`;
+  if (r === 'win') { confetti(); haptic('ok'); } else if (r === 'lose') haptic('err');
+  modal(`<div class="modal-emoji">${em}</div><h3>${title}</h3><p>${esc(g.reason)}</p>${amt}
+    <div class="row2"><button class="btn btn-ghost" id="rs-home">🏠 خانه</button><button class="btn btn-gold" id="rs-again">🔁 دوباره</button></div>
+    <button class="btn btn-ghost" id="rs-view" style="margin-top:8px;padding:10px;font-size:13px">👀 دیدن صفحه بازی</button>`, () => closeModal());
+  $('#rs-home').onclick = () => { closeModal(); show('home'); };
+  $('#rs-again').onclick = () => { closeModal(); S.bet[g.game_key] = g.bet; show('home'); openSheet(g.game_key); };
+  $('#rs-view').onclick = () => { closeModal(); $('#g-actions').innerHTML = '<button class="btn btn-gold" data-nav="home">🏠 بازگشت به خانه</button>'; };
+}
+async function leaveGame() {
+  const g = S.game;
+  if (!g || g.finished) { show('home'); return; }
+  const ok = await confirmBox('ترک بازی؟', 'اگر بازی را ترک کنی، حریف برنده می‌شود و شرطت را از دست می‌دهی.', 'تسلیم');
+  if (!ok) return;
+  try { const d = await api('game/leave', { game_id: S.gameId }); if (d.game) renderGame(d.game); else show('home'); } catch (e) { errToast(e); }
+}
+$('#g-leave').onclick = leaveGame;
+async function sendAction(payload) {
+  if (S.acting || !S.game || S.game.finished) return;
+  S.acting = true; haptic();
+  try { const d = await api('game/action', Object.assign({ game_id: S.gameId }, payload)); renderGame(d.game); }
+  catch (e) { errToast(e); if (e.data && e.data.game) renderGame(e.data.game); }
+  S.acting = false;
+}
+$('#screen-game').addEventListener('input', e => { if (e.target.id === 'raise-amt') S.raiseVal = parseNum(e.target.value); });
+$('#screen-game').addEventListener('click', e => {
+  const ra = e.target.closest('[data-ra]');
+  if (ra && S.raiseBounds) {
+    const B = S.raiseBounds, pot = B.pot || 0;
+    let v = { min: B.min, half: Math.floor(pot / 2), pot: pot, double: pot * 2, max: B.max }[ra.dataset.ra] || B.min;
+    v = Math.max(B.min, Math.min(B.max, v)); S.raiseVal = v;
+    const inp = $('#raise-amt'); if (inp) inp.value = fmtPlain(v); haptic(); return;
+  }
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled || b.classList.contains('unplayable')) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a === 'poker' && v === 'raise') {
+    const amt = parseNum(($('#raise-amt') || {}).value);
+    if (!amt) { toast('مبلغ رِیز را وارد کن', 'err'); return; }
+    sendAction({ action: 'raise', amount: amt }); S.raiseVal = 0; return;
+  }
+  const map = { cell: { cell: Number(v) }, col: { col: Number(v) }, pick: { pick: v }, bj: { action: v }, trump: { suit: v }, card: { card: v }, poker: { action: v }, answer: { answer: Number(v) } };
+  if (map[a]) sendAction(map[a]);
+});
+
+/* ── رندر هر بازی ── */
+const RENDER = {
+  ttt(g) {
+    const s = g.state, line = new Set(s.line || []), can = g.your_turn && !g.finished;
+    $('#g-board').innerHTML = `<div class="tttg">${s.board.map((m, i) => `<button class="tttc ${m === 1 ? 'x' : m === 2 ? 'o' : ''} ${line.has(i) ? 'win' : ''}" data-act="cell" data-v="${i}" ${can && !m ? '' : 'disabled'}>${m === 1 ? '✕' : m === 2 ? '◯' : ''}</button>`).join('')}</div>
+      <p class="hint" style="text-align:center;margin-top:12px">علامت تو: <b style="font-size:18px;color:${s.my_mark === 1 ? '#fb7185' : 'var(--gold)'}">${s.my_mark === 1 ? '✕' : '◯'}</b></p>`;
+    $('#g-actions').innerHTML = '';
+  },
+  connect4(g) {
+    const s = g.state, line = new Set(s.line || []), can = g.your_turn && !g.finished;
+    let cols = '';
+    for (let c = 0; c < s.cols; c++) {
+      const full = s.board[c] !== 0;
+      let cells = '';
+      for (let r = 0; r < s.rows; r++) { const i = r * s.cols + c, v = s.board[i]; cells += `<div class="c4cell ${v ? 'p' + v : ''} ${line.has(i) ? 'win' : ''} ${s.last === i ? 'last' : ''}"></div>`; }
+      cols += `<div class="c4col ${can && !full ? 'can' : ''}" ${can && !full ? `data-act="col" data-v="${c}"` : ''}>${cells}</div>`;
+    }
+    $('#g-board').innerHTML = `<div class="c4">${cols}</div><p class="hint" style="text-align:center;margin-top:12px">مهره تو: <span class="c4cell p${s.my_disc}" style="display:inline-block;width:16px;height:16px;vertical-align:middle"></span> — روی ستون بزن</p>`;
+    $('#g-actions').innerHTML = '';
+  },
+  rps(g) {
+    const s = g.state, can = !g.finished && !s.my_pick;
+    const hist = s.history.slice().reverse().map((h, i) => `<div class="hrow" style="${i === 0 ? 'border:1px solid rgba(245,196,81,.3)' : ''}"><span>${RPS_E[h.me]}</span><span class="r ${h.result}">${h.result === 'win' ? 'بردی' : h.result === 'lose' ? 'باختی' : 'مساوی'}</span><span>${RPS_E[h.opp]}</span></div>`).join('');
+    $('#g-board').innerHTML = `<div class="score"><div>${fmt(s.score_me)}<small>تو</small></div><span style="color:var(--muted);font-size:20px">:</span><div>${fmt(s.score_opp)}<small>حریف</small></div></div>
+      <div class="rpsb">${['rock', 'paper', 'scissors'].map(p => `<button data-act="pick" data-v="${p}" class="${s.my_pick === p ? 'on' : ''}" ${can ? '' : 'disabled'}>${RPS_E[p]}</button>`).join('')}</div>
+      <p class="hint" style="text-align:center">${s.opp_picked && !g.finished ? '✅ حریف انتخابش را کرده' : ''}</p>
+      ${hist ? `<div class="hist"><div class="hrow" style="font-size:12px;color:var(--muted);background:none"><span>تو</span><span>نتیجه</span><span>حریف</span></div>${hist}</div>` : ''}`;
+    $('#g-actions').innerHTML = '';
+  },
+  blackjack(g) {
+    const s = g.state, can = !g.finished && !s.my_done;
+    $('#g-board').innerHTML = `<div class="felt">
+      <div class="lbl">${esc(g.opp.name)} ${s.opp_done && !g.finished ? '✅' : ''}</div>
+      <div class="cards">${s.opp_cards.map(c => cardHtml(c, 'deal')).join('')}</div>
+      <div class="val">${s.opp_value != null ? 'امتیاز: ' + fmt(s.opp_value) : 'امتیاز: ؟'}</div>
+      <div class="pot">💰 ${fmt(g.pot)}</div>
+      <div class="cards">${s.my_cards.map(c => cardHtml(c, 'deal')).join('')}</div>
+      <div class="val" style="${s.my_value > 21 ? 'color:#fb7185' : s.my_value === 21 ? 'color:#34d399' : ''}">امتیاز تو: ${fmt(s.my_value)} ${s.my_value > 21 ? '— سوختی!' : ''}</div></div>`;
+    $('#g-actions').innerHTML = g.finished ? '' : `<div class="row2"><button class="btn btn-gold" data-act="bj" data-v="hit" ${can ? '' : 'disabled'}>🃏 کارت بده</button><button class="btn btn-red" data-act="bj" data-v="stand" ${can ? '' : 'disabled'}>✋ بسه</button></div>`;
+  },
+  hokm(g) {
+    const s = g.state;
+    if (s.phase === 'trump') {
+      const can = s.i_am_hakem && g.your_turn && !g.finished;
+      $('#g-board').innerHTML = `<div class="stage" style="min-height:160px"><div style="font-size:40px">👑</div><p style="margin:6px 0 0;color:var(--muted);font-size:13px">${s.i_am_hakem ? 'با دیدن ۵ کارت اولت حکم را انتخاب کن' : 'حریف حاکم است...'}</p></div>
+        <div class="hand">${s.my_hand.map(c => cardHtml(c, 'deal')).join('')}</div>
+        ${can ? `<div class="suitbtns">${['S', 'H', 'D', 'C'].map(x => `<button data-act="trump" data-v="${x}" class="${x === 'H' || x === 'D' ? 'red' : ''}">${SUIT[x]}</button>`).join('')}</div>` : ''}`;
+      $('#g-actions').innerHTML = '';
+      return;
+    }
+    const tr = s.trump, trRed = tr === 'H' || tr === 'D';
+    let mid = '';
+    if (s.table.length) mid = s.table.map(t => `<div class="played">${cardHtml(t.card, 'deal')}<span>${t.mine ? 'تو' : 'حریف'}</span></div>`).join('');
+    else if (s.last_trick) mid = `<div style="text-align:center"><div class="cards" style="opacity:.85">${s.last_trick.cards.map(t => `<div class="played">${cardHtml(t.card, 'sm')}<span>${t.mine ? 'تو' : 'حریف'}</span></div>`).join('')}</div><div class="hint">${s.last_trick.i_won ? '✅ دست قبل را بردی' : '❌ دست قبل را حریف برد'}</div></div>`;
+    else mid = `<span class="hint">${g.your_turn ? 'اولین کارت را بازی کن' : 'منتظر کارت حریف...'}</span>`;
+    $('#g-board').innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="trump">حکم: <b style="color:${trRed ? '#fb7185' : '#fff'}">${SUIT[tr]}</b> ${SUIT_FA[tr]}</span>
+        <span class="trump">🏆 تو ${fmt(s.tricks_me)} — ${fmt(s.tricks_opp)} حریف <small style="color:var(--muted)">(۷)</small></span></div>
+      <div class="hand opp-hand" style="padding-top:4px">${Array.from({ length: Math.min(s.opp_count, 13) }, () => cardHtml(null, 'sm')).join('')}</div>
+      <div class="table-mid">${mid}</div>
+      <div class="hand">${s.my_hand.map(c => cardHtml(c, c.playable ? 'playable' : (g.your_turn ? 'unplayable' : ''), c.playable ? `data-act="card" data-v="${c.id}"` : '')).join('')}</div>
+      ${s.i_am_hakem ? '<p class="hint" style="text-align:center">👑 تو حاکمی</p>' : ''}`;
+    $('#g-actions').innerHTML = '';
+  },
+  holdem(g) {
+    const s = g.state, can = g.your_turn && !g.finished;
+    const board = [0, 1, 2, 3, 4].map(i => s.board[i] ? cardHtml(s.board[i], 'sm deal') : '<div class="card sm empty"></div>').join('');
+    $('#g-board').innerHTML = `<div class="felt">
+      <div class="lbl">${esc(g.opp.name)} — گذاشته: ${fmt(s.opp_contrib)}</div>
+      <div class="cards">${s.opp_cards.map(c => cardHtml(c, 'sm')).join('')}</div>
+      ${s.opp_hand ? `<div class="val">${esc(s.opp_hand)}</div>` : ''}
+      <div class="lbl" style="margin-top:10px">${esc(s.street_name)}</div>
+      <div class="cards" style="gap:4px">${board}</div>
+      <div class="pot">💰 پات: ${fmt(g.pot)}</div>
+      <div class="cards">${s.my_cards.map(c => cardHtml(c, 'deal')).join('')}</div>
+      <div class="val">دست تو: ${esc(s.my_hand)} — گذاشته: ${fmt(s.my_contrib)}</div></div>
+      <div class="log">${s.log.map(esc).join('<br>')}</div>`;
+    if (g.finished) { $('#g-actions').innerHTML = ''; return; }
+    const mn = s.min_raise || 0, mx = s.max_raise || 0;
+    let rv = S.raiseVal || mn; rv = Math.max(mn, Math.min(mx, rv));
+    S.raiseBounds = { min: mn, max: mx, pot: g.pot };
+    $('#g-actions').innerHTML = `
+      ${s.can_raise ? `<div class="panel" style="margin:0"><span class="label">⬆️ مبلغ رِیز (از ${fmt(mn)} تا ${fmt(mx)}) — موجودی تو: ${fmt(s.my_balance)}</span>
+        <div class="betrow"><input id="raise-amt" inputmode="numeric" value="${fmtPlain(rv)}" ${can ? '' : 'disabled'}></div>
+        <div class="chips"><button class="chip" data-ra="min">حداقل</button><button class="chip" data-ra="half">½ پات</button><button class="chip" data-ra="pot">پات</button><button class="chip" data-ra="double">۲× پات</button><button class="chip" data-ra="max">🔥 آل‌این</button></div></div>` : ''}
+      <div class="row3">
+      <button class="btn btn-ghost" data-act="poker" data-v="fold" ${can ? '' : 'disabled'}>🏳️ فولد</button>
+      ${s.can_check ? `<button class="btn btn-green" data-act="poker" data-v="check" ${can ? '' : 'disabled'}>✔️ چک</button>`
+        : `<button class="btn btn-green" data-act="poker" data-v="call" ${can ? '' : 'disabled'} style="font-size:13px">📞 کال ${short(s.call_amount)}</button>`}
+      <button class="btn btn-gold" data-act="poker" data-v="raise" ${can && s.can_raise ? '' : 'disabled'} style="font-size:13px">⬆️ رِیز</button></div>`;
+  },
+  othello(g) {
+    const s = g.state, valid = new Set(s.valid || []), can = g.your_turn && !g.finished, flipped = new Set(s.flipped || []);
+    const myC = s.my_disc === 1 ? 'b' : 'w', opC = s.my_disc === 1 ? 'w' : 'b';
+    let cells = '';
+    for (let i = 0; i < 64; i++) {
+      const v = s.board[i], ok = can && valid.has(i);
+      const disc = v ? `<div class="odisc ${v === 1 ? 'b' : 'w'} ${(flipped.has(i) || s.last === i) ? 'flip' : ''}"></div>` : (ok ? '<div class="ohint"></div>' : '');
+      cells += `<button class="ocell ${s.last === i ? 'last' : ''}" ${ok ? `data-act="cell" data-v="${i}"` : 'disabled'} style="opacity:1">${disc}</button>`;
+    }
+    $('#g-board').innerHTML = `<div class="score"><div><span class="odisc ${myC}" style="display:inline-block;width:22px;height:22px;vertical-align:middle"></span> ${fmt(s.me)}<small>تو</small></div>
+        <span style="color:var(--muted);font-size:20px">:</span><div>${fmt(s.opp)} <span class="odisc ${opC}" style="display:inline-block;width:22px;height:22px;vertical-align:middle"></span><small>حریف</small></div></div>
+      <div class="oth">${cells}</div>
+      <p class="hint" style="text-align:center;margin-top:10px">${s.opp_passed && !g.finished ? '⏭ حریف حرکتی نداشت — دوباره نوبت توئه' : s.i_passed && !g.finished ? '⏭ حرکتی نداشتی — نوبتت سوخت' : 'نقطه‌های طلایی = حرکت‌های مجاز'}</p>`;
+    $('#g-actions').innerHTML = '';
+  },
+  quiz(g) {
+    const s = g.state, can = !g.finished && s.my_answer == null && s.question;
+    let last = '';
+    if (s.last) {
+      const ok = s.last.mine === s.last.correct, ook = s.last.opp === s.last.correct;
+      last = `<div class="qlast">سوال قبل: ${esc(s.last.q)}<br>✅ جواب: <b style="color:#34d399">${esc(s.last.opts[s.last.correct])}</b><br>
+        تو: ${ok ? '✅ درست' : '❌ ' + (s.last.mine != null ? esc(s.last.opts[s.last.mine]) : 'بی‌جواب')} — حریف: ${ook ? '✅ درست' : '❌ اشتباه'}</div>`;
+    }
+    const q = s.question;
+    $('#g-board').innerHTML = `<div class="score"><div>${fmt(s.score_me)}<small>تو</small></div><span style="color:var(--muted);font-size:20px">:</span><div>${fmt(s.score_opp)}<small>حریف</small></div></div>
+      ${last}
+      ${q ? `<div class="qcard"><div class="hint" style="margin:0 0 6px">${s.sudden ? '⚡ مرگ ناگهانی — ' : ''}سوال ${fmt(s.idx + 1)} از ${fmt(s.total)}</div><h4>${esc(q.q)}</h4>
+        ${q.opts.map((o, i) => `<button class="qopt ${s.my_answer === i ? 'on' : ''}" data-act="answer" data-v="${i}" ${can ? '' : 'disabled'}>${esc(o)}</button>`).join('')}</div>
+        <p class="hint" style="text-align:center">${s.opp_answered ? '✅ حریف جواب داده' : '⏳ حریف هنوز جواب نداده'}</p>` : ''}`;
+    $('#g-actions').innerHTML = '';
+  }
+};
+
+/* ════════════ شروع ════════════ */
+function initTgUi() {
+  tg = getTg() || tg;
+  if (!tg) return;
+  try { tg.ready(); tg.expand(); } catch (e) {}
+  try { tg.setHeaderColor('#07070c'); tg.setBackgroundColor('#07070c'); } catch (e) {}
+  try { tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch (e) {}
+  try { tg.BackButton.onClick(handleBack); } catch (e) {}
+}
+async function boot() {
+  initTgUi();
+  readAuth();
+  // telegram-web-app.js به‌صورت async لود می‌شود؛ پیش از تصمیم برای پنل منتظر initData بمان.
+  if (!URL_TOK && !(inTelegram() && AUTH.initData)) {
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline) {
+      await sleep(200);
+      initTgUi();
+      readAuth();
+      if ((getTg() && getTg().initData) || launchParams().get('tgWebAppData') || hsp.get('tgWebAppData')) break;
+    }
+  }
+  try {
+    // کوکی معتبرِ ورود قبلی هم اجازه دارد بازی‌ها را باز کند؛ هرگز قبل از این درخواست به پنل نرو.
+    const d = await api('me', {}, { silentAuth: true });
+    initTgUi();
+    applyMe(d); S.me.commission = d.commission;
+    if (d.casino_off) {
+      hideSplash();
+      $('#screen-home').innerHTML = `<div class="fatal"><div class="e">⛔</div><h3>کازینو موقتاً غیرفعال است</h3><p style="color:var(--muted);line-height:2">${esc(d.off_msg || 'لطفاً بعداً تلاش کن.')}</p></div>`;
+      return;
+    }
+    renderHome(); hideSplash();
+    if (d.refunded) toast('↩️ ' + fmt(d.refunded) + ' زرکوین از صف قبلی برگشت داده شد', 'ok');
+    if (d.game_id) openGame(d.game_id);
+    else if (d.queue) openQueue(d.queue);
+  } catch (e) {
+    if (e.auth) {
+      // فقط درخواست عادیِ بدون هویت به پنل می‌رود؛ ورود مینی‌اپ ناموفق راهنمای ورود می‌بیند.
+      if (!inTelegram() && !URL_APP && location.pathname === '/') {
+        location.replace('/admin');
+      } else {
+        showAuthError();
+      }
+      return;
+    }
+    hideSplash();
+    $('#screen-home').innerHTML = `<div class="fatal"><div class="e">📡</div><h3>خطا در اتصال</h3><p style="color:var(--muted)">${esc(e.message)}</p><button class="btn btn-gold" onclick="location.reload()">🔄 تلاش دوباره</button></div>`;
+  }
+  setInterval(() => { if (S.screen === 'home' && !S.authFailed && document.visibilityState === 'visible') api('balance').catch(() => {}); }, 20000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.screen === 'game' && S.gameId && !(S.game && S.game.finished)) pollGame(); });
+boot();
 </script>
 </body>
 </html>
