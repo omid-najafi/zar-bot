@@ -120,9 +120,9 @@ _DEFAULT_DESIGN = {
 _controls: dict = {"disabled_games": [], "disabled_sections": [], "texts": {}}
 _design: dict = dict(_DEFAULT_DESIGN)
 
-# ─── رنگ دکمه‌های منوی اصلی بات ───
-# تلگرام رنگ واقعی برای دکمه‌های اینلاین ندارد؛ رنگ با ایموجی دایره رنگی قبل از متن دکمه نمایش داده می‌شود
-MENU_COLORS = ["", "🔴", "🟠", "🟡", "🟢", "🔵", "🟣", "🟤", "⚫", "⚪"]
+# سبک‌های رسمی رنگ دکمه اینلاین تلگرام (Bot API 9.4).
+MENU_COLORS = ("", "primary", "success", "danger")
+_OLD_MENU_COLORS = {"🔵": "primary", "🟢": "success", "🔴": "danger"}
 MENU_BUTTONS = [
     ("btn_bank", "🏦 بانک"),
     ("btn_prop", "🏠 ملک‌ها"),
@@ -141,10 +141,23 @@ _menu_colors: dict = {}
 
 
 def _mc(key: str, default: str) -> str:
-    """متن دکمه منوی اصلی با پیشوند ایموجی رنگ انتخاب‌شده از پنل مدیریت"""
-    txt = _ctrl_text(key, default)
-    c = _menu_colors.get(key, "")
-    return f"{c} {txt}" if c else txt
+    """متن دکمه بدون ایموجی رنگ؛ رنگ واقعی از فیلد style تلگرام می‌آید."""
+    return _ctrl_text(key, default)
+
+
+def _menu_button(key: str, default: str, **kwargs):
+    from telegram import InlineKeyboardButton
+    style = _menu_colors.get(key, "")
+    return InlineKeyboardButton(_mc(key, default), api_kwargs={"style": style} if style else None, **kwargs)
+
+
+def _menu_casino_button():
+    from telegram import InlineKeyboardButton
+    btn = casino.miniapp_button(_mc("btn_casino", "🎰 کازینو"))
+    style = _menu_colors.get("btn_casino", "")
+    return InlineKeyboardButton(btn.text, url=btn.url, web_app=btn.web_app,
+                                callback_data=btn.callback_data,
+                                api_kwargs={"style": style} if style else None)
 
 ADMIN_USERNAME = (os.getenv("ADMIN_USERNAME") or getattr(config, "ADMIN_USERNAME", "") or "admin").strip()
 ADMIN_PASSWORD = (os.getenv("ADMIN_PASSWORD") or getattr(config, "ADMIN_PASSWORD", "") or "admin").strip()
@@ -1661,6 +1674,7 @@ async def _user_detail(uid: int) -> dict | None:
         "items": {r["item_key"]: int(r["c"]) for r in inv},
         "gifts": [{"code": g["code"], "at": float(g["redeemed_at"])} for g in gifts],
         "in_game": uid in _user_games, "in_queue": uid in _waiting, "banned": uid in _banned,
+        "is_admin": uid in _owner_ids(),
         "vip": is_vip(uid), "vip_days": vip_days_left(uid),
         "vip_expires": float(_vip_expires.get(uid, 0)) if is_vip(uid) else None,
         "warehouse_level": await get_warehouse_level(uid),
@@ -1710,7 +1724,8 @@ async def admin_search(request, body):
     return _json({"ok": True, "results": [{
         "user_id": int(r["user_id"]), "username": r["username"], "first_name": r["first_name"],
         "balance": int(r["balance"] or 0), "bank": int(r["bank_balance"] or 0),
-        "level": _calc_level(int(r["total_xp"] or 0)), "banned": int(r["user_id"]) in _banned} for r in rows]})
+        "level": _calc_level(int(r["total_xp"] or 0)), "banned": int(r["user_id"]) in _banned,
+        "is_admin": int(r["user_id"]) in _owner_ids()} for r in rows]})
 
 
 @_admin
@@ -2029,18 +2044,18 @@ def patch_bot_ui():
 
         def build_main_menu_kb():
             return M([
-                [B(_mc("btn_bank", "🏦 بانک"), callback_data="bank:menu"),
-                 B(_mc("btn_prop", "🏠 ملک‌ها"), callback_data="prop:menu")],
-                [B(_mc("btn_worker", "👷 کارگرها"), callback_data="worker:menu"),
-                 casino.miniapp_button(_mc("btn_casino", "🎰 کازینو"))],
-                [B(_mc("btn_mission", "🎯 ماموریت‌ها"), callback_data="mission:menu"),
-                 B(_mc("btn_transfer", "💸 انتقال"), callback_data="transfer:start")],
-                [B(_mc("btn_kabareh", "🎭 کاباره زر"), callback_data="kabareh:menu"),
-                 B(_mc("btn_lb", "🏆 لیدربورد"), callback_data="lb:menu")],
-                [B(_mc("btn_bm", "💀 بازار سیاه"), callback_data="bm:menu:0"),
-                 B(_mc("btn_shop", "💎 خرید کوین و لول"), callback_data="shop:menu")],
-                [B(_mc("btn_auto", "⚔️ حمله خودکار"), callback_data="auto:menu")],
-                [B(_mc("btn_help", "📚 راهنما"), callback_data="help:menu")],
+                [_menu_button("btn_bank", "🏦 بانک", callback_data="bank:menu"),
+                 _menu_button("btn_prop", "🏠 ملک‌ها", callback_data="prop:menu")],
+                [_menu_button("btn_worker", "👷 کارگرها", callback_data="worker:menu"),
+                 _menu_casino_button()],
+                [_menu_button("btn_mission", "🎯 ماموریت‌ها", callback_data="mission:menu"),
+                 _menu_button("btn_transfer", "💸 انتقال", callback_data="transfer:start")],
+                [_menu_button("btn_kabareh", "🎭 کاباره زر", callback_data="kabareh:menu"),
+                 _menu_button("btn_lb", "🏆 لیدربورد", callback_data="lb:menu")],
+                [_menu_button("btn_bm", "💀 بازار سیاه", callback_data="bm:menu:0"),
+                 _menu_button("btn_shop", "💎 خرید کوین و لول", callback_data="shop:menu")],
+                [_menu_button("btn_auto", "⚔️ حمله خودکار", callback_data="auto:menu")],
+                [_menu_button("btn_help", "📚 راهنما", callback_data="help:menu")],
             ])
 
         _utils.build_main_menu_kb = build_main_menu_kb
@@ -2058,6 +2073,13 @@ def patch_bot_ui():
     if hasattr(db, "transfer_coins") and not getattr(db.transfer_coins, "_zar", False):
         _orig_transfer = db.transfer_coins
         db.transfer_coins = _transfer_guarded
+    global _orig_admin_ensure_user, _orig_admin_deduct_balance
+    if hasattr(db, "ensure_user") and not getattr(db.ensure_user, "_zar_admin", False):
+        _orig_admin_ensure_user = db.ensure_user
+        db.ensure_user = _ensure_user_with_admin_wallet
+    if hasattr(db, "deduct_balance") and not getattr(db.deduct_balance, "_zar_admin", False):
+        _orig_admin_deduct_balance = db.deduct_balance
+        db.deduct_balance = _deduct_with_admin_wallet
     if hasattr(db, "bank_deposit") and not getattr(db.bank_deposit, "_zar", False):
         _orig_bank_deposit = db.bank_deposit
         db.bank_deposit = _bank_deposit_wrapped
@@ -2729,6 +2751,7 @@ def setup_bot(app):
             logger.exception("ساخت جداول جدید / بارگذاری بن‌ها ناموفق")
         try:
             await _load_admins()
+            await _sync_admin_money_safe()
             await _load_vips()
             await _load_bank_locks()
             await _load_controls_and_design()
@@ -3703,7 +3726,12 @@ async def _load_controls_and_design():
     raw_mc = _loads(await _get_setting("menu_colors", "{}"))
     valid_keys = {k for k, _ in MENU_BUTTONS}
     _menu_colors.clear()
-    _menu_colors.update({k: v for k, v in raw_mc.items() if k in valid_keys and v in MENU_COLORS and v})
+    for key, value in raw_mc.items():
+        style = _OLD_MENU_COLORS.get(value, value)
+        if key in valid_keys and style in MENU_COLORS and style:
+            _menu_colors[key] = style
+    if _utils and hasattr(_utils, "build_main_menu_kb"):
+        _utils.MAIN_MENU_KB = _utils.build_main_menu_kb()
 
 
 # ═══════════ آیتم‌ها و قیمت‌های بازی (قابل ویرایش از پنل) ═══════════
@@ -4387,6 +4415,7 @@ async def start_webapp(*args, **kwargs):
             await _ensure_tables()
             await _load_bans()
             await _load_admins()
+            await _sync_admin_money_safe()
             await _load_vips()
             await _load_bank_locks()
             await _load_controls_and_design()
@@ -5300,45 +5329,55 @@ async def _say(msg, context, text: str):
 
 
 # ─── «حذف برای عموم و افزودن به فروشگاه» ───
-async def _move_item_to_shop(key: str, price_toman: int, price_stars: int = 0, purge: bool = False) -> dict:
-    """آیتم بازار سیاه برای عموم بسته و به‌عنوان محصول به فروشگاه اضافه می‌شود"""
+async def _move_item_to_shop(key: str, price_toman: int, price_stars: int = 0,
+                             purge: bool = False, description: str = "") -> dict:
+    """بستن خرید عمومی و ساخت محصول در یک تراکنش؛ دارایی قبلی فقط با تأیید جداگانه حذف می‌شود."""
     await _ensure_tables()
-    row = await _fetch("SELECT category, data FROM game_items WHERE item_key=%s", (key,), one=True)
-    try:
-        d = json.loads(row["data"]) if row else None
-    except Exception:
-        d = None
-    if not isinstance(d, dict) or row["category"] in ("property", "worker"):
-        raise ValueError("این آیتم در بازار سیاه پیدا نشد")
-    if d.get("type") == "timed":
-        raise ValueError("محصول ساعتی را از فرم «افزودن محصول» فروشگاه (گزینه‌ی ساعت) اضافه کن")
-    price_toman = max(0, int(price_toman or 0))
-    price_stars = max(0, min(100_000, int(price_stars or 0)))
-    if not price_toman and not price_stars:
-        raise ValueError("قیمت فروشگاه را وارد کن")
-    d["market"] = False
-    await _exec("UPDATE game_items SET data=%s, active=1 WHERE item_key=%s", (json.dumps(d, ensure_ascii=False), key))
-    config.BLACKMARKET_ITEMS[key] = d
-    title = f"{d.get('emoji', '')} {d.get('name', key)}".strip()[:64]
-    rewards = {"items": {key: 1}}
-    pid = 0
-    for p in await _fetch("SELECT id, rewards FROM shop_products"):
-        if _loads(p["rewards"]) == rewards:
-            pid = int(p["id"])
-            break
-    if pid and price_stars:
-        await _exec("UPDATE shop_products SET title=%s, price_toman=%s, price_stars=%s, active=1 WHERE id=%s",
-                    (title, price_toman, price_stars, pid))
-    elif pid:
-        await _exec("UPDATE shop_products SET title=%s, price_toman=%s, active=1 WHERE id=%s", (title, price_toman, pid))
-    else:
-        await _exec(
-            "INSERT INTO shop_products (title, description, rewards, price_toman, price_stars, active, sort, created_at) "
-            "VALUES (%s,%s,%s,%s,%s,1,0,%s)",
-            (title, "آیتم ویژه — فقط از فروشگاه؛ بعد از تحویل مستقیم به انبارت اضافه می‌شود.",
-             json.dumps(rewards, ensure_ascii=False), price_toman, price_stars, time.time()))
-    removed = await _exec("DELETE FROM inventory WHERE item_key=%s", (key,)) if purge else 0
-    return {"removed": int(removed or 0), "updated": bool(pid), "title": title}
+    price_toman = int(price_toman or 0)
+    price_stars = int(price_stars or 0)
+    if price_toman < 0 or not 0 <= price_stars <= 100_000 or (price_toman == 0 and price_stars == 0):
+        raise ValueError("قیمت فروشگاه را به تومان یا استارز وارد کن")
+    if price_toman > 10 ** 15:
+        raise ValueError("قیمت بیش از حد مجاز است")
+    description = (description or "").strip()[:500] or (
+        "آیتم ویژه؛ پس از تأیید خرید به انبار اضافه می‌شود و قابل استفاده است.")
+
+    async def save(cur):
+        await cur.execute("SELECT category, data FROM game_items WHERE item_key=%s FOR UPDATE", (key,))
+        row = await cur.fetchone()
+        try:
+            item = json.loads(row["data"]) if row else None
+        except (TypeError, ValueError):
+            item = None
+        if not isinstance(item, dict) or row["category"] not in ("item", "auto"):
+            raise ValueError("این آیتم در بازار سیاه پیدا نشد")
+        if item.get("type") == "timed":
+            raise ValueError("محصول ساعتی را از بخش محصولات فروشگاه اضافه کن")
+        item["market"] = False
+        title = f"{item.get('emoji', '')} {item.get('name', key)}".strip()[:64]
+        rewards = {"items": {key: 1}}
+        await cur.execute("SELECT id, rewards FROM shop_products FOR UPDATE")
+        products = await cur.fetchall()
+        pid = next((int(p["id"]) for p in products if _loads(p["rewards"]) == rewards), None)
+        await cur.execute("UPDATE game_items SET data=%s, active=1 WHERE item_key=%s",
+                          (json.dumps(item, ensure_ascii=False), key))
+        if pid is None:
+            await cur.execute(
+                "INSERT INTO shop_products (title, description, rewards, price_toman, price_stars, active, sort, created_at) "
+                "VALUES (%s,%s,%s,%s,%s,1,0,%s)",
+                (title, description, json.dumps(rewards, ensure_ascii=False), price_toman, price_stars, time.time()))
+        else:
+            await cur.execute("UPDATE shop_products SET title=%s, description=%s, price_toman=%s, price_stars=%s, active=1 "
+                              "WHERE id=%s", (title, description, price_toman, price_stars, pid))
+        removed = 0
+        if purge:
+            await cur.execute("DELETE FROM inventory WHERE item_key=%s", (key,))
+            removed = cur.rowcount
+        return item, {"removed": int(removed), "updated": pid is not None, "title": title}
+
+    item, result = await _tx(save)
+    config.BLACKMARKET_ITEMS[key] = item
+    return result
 
 
 async def _migrate_premium_items():
@@ -5376,7 +5415,9 @@ async def admin_gameitems_toshop(request, body):
     key = str(body.get("key") or "").strip()
     try:
         res = await _move_item_to_shop(key, _to_int(body.get("price_toman"), 0) or 0,
-                                       _to_int(body.get("price_stars"), 0) or 0, purge=bool(body.get("purge")))
+                                       _to_int(body.get("price_stars"), 0) or 0,
+                                       purge=body.get("purge") is True,
+                                       description=str(body.get("description") or ""))
     except ValueError as e:
         return _err(str(e))
     logger.warning(f"🛒 آیتم {key} برای عموم بسته و به فروشگاه اضافه شد: {res}")
@@ -5717,6 +5758,31 @@ async def _sync_admin_money_safe():
         await _sync_admin_money()
     except Exception:
         logger.exception("همگام‌سازی موجودی ادمین‌ها ناموفق بود")
+
+
+_orig_admin_ensure_user = None
+_orig_admin_deduct_balance = None
+
+
+async def _ensure_user_with_admin_wallet(user):
+    row = await _orig_admin_ensure_user(user)
+    if int(user.id) in _owner_ids() and int(row.get("balance", 0)) < ADMIN_INF_SHOW:
+        await _sync_admin_money_safe()
+        return await db.get_user(int(user.id)) or row
+    return row
+
+
+_ensure_user_with_admin_wallet._zar_admin = True
+
+
+async def _deduct_with_admin_wallet(user_id, amount):
+    # قبل از خرید ادمین، موجودی مصنوعی را در صورت نیاز پر کن؛ بدهیِ بازیکنان عادی تغییر نمی‌کند.
+    if int(user_id) in _owner_ids() and await _balance(int(user_id)) < ADMIN_INF_SHOW:
+        await _sync_admin_money_safe()
+    return await _orig_admin_deduct_balance(user_id, amount)
+
+
+_deduct_with_admin_wallet._zar_admin = True
 
 
 async def _sweep_admin_money(now: float = 0.0):
