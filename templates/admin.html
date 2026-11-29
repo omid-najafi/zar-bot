@@ -932,13 +932,13 @@ function renderGameItemsList() {
   const list = GAME_ITEMS[GAME_CAT] || [];
   $('#gi-list').innerHTML = list.length ? list.map(it => `<tr>
     <td><b>${esc(it.emoji || '')} ${esc(it.name)}</b><br><span class="muted">${esc(it._key)}${it.type ? ' · ' + (TYPE_LABEL[it.type] || it.type) : ''}</span>
-      ${it.market === false ? '<br><span class="pill wait">🔒 فقط از فروشگاه</span>' : ''}${giShopBtns(it)}</td>
+      ${it.market === false ? '<br><span class="pill wait">🔒 فقط از فروشگاه</span>' : ''}</td>
     <td style="white-space:nowrap">💰 ${fmt(it.price || 0)}${GAME_CAT === 'auto' ? ' <span class="muted">/ساعت</span>' : ''}</td>
     <td class="muted">${giExtra(it)}</td>
     <td><span class="pill ${it._active ? 'ok' : 'no'}">${it._active ? 'فعال' : 'غیرفعال'}</span></td>
     <td style="white-space:nowrap"><button class="btn ghost sm" onclick="editGameItem('${it._key}')">✏️</button>
       <button class="btn ${it._active ? 'red' : 'green'} sm" onclick="toggleGameItem('${it._key}')">${it._active ? '⏸' : '▶️'}</button>
-      <button class="btn red sm" onclick="deleteGameItem('${it._key}')">🗑</button></td></tr>`).join('')
+      <button class="btn red sm" onclick="deleteGameItem('${it._key}')">🗑</button>${giShopBtns(it)}</td></tr>`).join('')
     : '<tr><td colspan="5" class="muted">آیتمی در این دسته ثبت نشده</td></tr>';
 }
 function syncGameItemForm() {
@@ -1081,19 +1081,50 @@ function renderUser() {
 function giShopBtns(it) {
   if (GAME_CAT !== 'item') return '';
   const locked = it.market === false;
-  return `<div style="margin-top:6px;white-space:normal"><button class="btn gold sm" onclick="moveToShop('${it._key}')">${locked ? '🛒 تغییر قیمت فروشگاه' : '🛒 حذف برای عموم و افزودن به فروشگاه'}</button>${locked ? ` <button class="btn ghost sm" onclick="restoreMarket('${it._key}')">↩️ برگشت به بازار سیاه</button>` : ''}</div>`;
+  return `<div style="margin-top:7px;white-space:normal;min-width:170px"><button class="btn gold sm" onclick="moveToShop('${it._key}')">${locked ? '🛒 ویرایش محصول فروشگاه' : '🛒 حذف برای عموم و افزودن به فروشگاه'}</button>${locked ? ` <button class="btn ghost sm" onclick="restoreMarket('${it._key}')">↩️ برگشت به بازار سیاه</button>` : ''}</div>`;
 }
 async function moveToShop(key) {
-  const it = (GAME_ITEMS.item || []).find(x => x._key === key); if (!it) return;
-  const p = prompt('قیمت «' + it.name + '» در فروشگاه چند تومان باشد؟');
-  if (p === null) return;
-  const toman = num(p);
-  if (!toman) { toast('قیمت را به تومان وارد کن', 'err'); return; }
-  const purge = confirm('«' + it.name + '» از بازار سیاه حذف و با قیمت ' + fmt(toman) + ' تومان به فروشگاه اضافه می‌شود.\n\nاز انبار کاربرانی که از قبل این آیتم را دارند هم پاک شود؟\n\nOK = پاک شود     Cancel = دست نخورد');
+  const it = (GAME_ITEMS.item || []).find(x => x._key === key);
+  if (!it) return;
+  $('#sm-key').value = key;
+  $('#sm-title').textContent = (it.emoji || '') + ' ' + it.name;
+  $('#sm-price').value = '';
+  $('#sm-stars').value = '';
+  $('#sm-desc').value = 'پس از تأیید خرید، به انبارت اضافه می‌شود و قابل استفاده است.';
+  $('#sm-purge').checked = false;
+  $('#shop-move-form').classList.remove('hidden');
+  $('#shop-move-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
   try {
-    const d = await api('gameitems/toshop', { key, price_toman: toman, purge });
-    toast('🛒 «' + it.name + '» فقط از فروشگاه قابل خرید شد' + (purge ? ' — ' + fmt(d.removed || 0) + ' عدد از انبار کاربران پاک شد' : ''), 'ok');
-    loadGameItems();
+    const d = await api('shop/products');
+    if ($('#sm-key').value !== key) return;
+    const product = (d.products || []).find(p => {
+      const r = p.rewards || {}, items = r.items || {};
+      return Object.keys(r).length === 1 && Object.keys(items).length === 1 && items[key] === 1;
+    });
+    if (product) {
+      $('#sm-price').value = product.price_toman || '';
+      $('#sm-stars').value = product.price_stars || '';
+      $('#sm-desc').value = product.description || $('#sm-desc').value;
+    }
+  } catch (e) { toast('قیمت قبلی بارگذاری نشد؛ قیمت جدید را وارد کن', 'err'); }
+}
+function closeMoveToShop() {
+  $('#shop-move-form').classList.add('hidden');
+  $('#sm-key').value = '';
+}
+async function saveMoveToShop() {
+  const key = $('#sm-key').value;
+  const price_toman = num($('#sm-price').value), price_stars = num($('#sm-stars').value);
+  const purge = $('#sm-purge').checked;
+  if (!key || (!price_toman && !price_stars)) { toast('قیمت تومانی یا استارز را وارد کن', 'err'); return; }
+  if (purge && !confirm('آیتم‌های موجود در انبار همه کاربران حذف شوند؟ این کار قابل برگشت نیست.')) return;
+  try {
+    const d = await api('gameitems/toshop', {
+      key, price_toman, price_stars, description: $('#sm-desc').value.trim(), purge
+    });
+    closeMoveToShop();
+    toast('🛒 ' + d.title + ' به فروشگاه منتقل شد' + (d.removed ? ' · ' + fmt(d.removed) + ' آیتم قدیمی حذف شد' : ''), 'ok');
+    await loadGameItems();
   } catch (e) { toast(e.message, 'err'); }
 }
 async function restoreMarket(key) {
